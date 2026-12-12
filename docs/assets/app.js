@@ -302,7 +302,9 @@ function renderHome({ events, meta }) {
     <div class="metric"><strong>${meta.city_count}</strong><span class="muted">cities and hubs</span></div>
     <div class="metric"><strong>${meta.featured_scope || "Australia-wide"}</strong><span class="muted">coverage</span></div>
   `;
-  document.querySelector("#next-events").innerHTML = upcomingEvents.slice(0, 6).map(eventCard).join("");
+  document.querySelector("#next-callout").innerHTML = upcomingEvents.length ? eventCard(upcomingEvents[0]) : "";
+  document.querySelector("#next-events").innerHTML = upcomingEvents.slice(0, 6).map(eventCard).join("")
+    || '<p class="muted">No upcoming events are listed. <a href="./calendar.html">Browse past events</a>.</p>';
   document.querySelector("#city-grid").innerHTML = Object.entries(meta.city_counts)
     .sort((a, b) => b[1] - a[1])
     .map(([city, count]) => `<div class="card"><h3>${city}</h3><p class="muted">${count} curated events</p></div>`)
@@ -315,9 +317,6 @@ function renderHome({ events, meta }) {
       return `<div class="card"><h3>${info.emoji} ${info.label}</h3><p class="muted">${count} events</p></div>`;
     })
     .join("");
-  if (meta.next_event) {
-    document.querySelector("#next-callout").innerHTML = eventCard(meta.next_event);
-  }
   renderSavedEvents(events);
 }
 
@@ -443,10 +442,10 @@ function initFavorites() {
       showToast('Saved event');
     }
     saveFavorites(favorites);
-    syncFavoriteButtons();
     if (cachedData?.events) renderSavedEvents(cachedData.events);
+    syncFavoriteButtons();
+    document.dispatchEvent(new Event('favoriteschange'));
   });
-  syncFavoriteButtons();
 }
 
 function initEventModal() {
@@ -544,21 +543,22 @@ function renderTable({ events, meta }) {
     const sort = sortSelect.value;
     const density = densitySelect.value;
     const activePreset = presetButtons.find((button) => button.classList.contains("is-active"))?.dataset.preset || "";
-    const favoritesOnly = activePreset === 'favorites';
+    const favorites = activePreset === 'favorites' ? loadFavorites() : null;
     const filtered = sortEvents(events.filter((event) => {
       const haystack = [event.title, event.summary, event.city, event.organizer, cleanVenue(event), ...(event.topics || [])].join(" ").toLowerCase();
       return (!q || haystack.includes(q))
         && (!city || event.city === city)
         && (!topic || event.topics.includes(topic))
         && (!format || event.format === format)
-        && (!activePreset || withinPreset(event, activePreset) || presetTopicValue(activePreset) === topic)
-        && (!favoritesOnly || loadFavorites().has(event.id));
+        && withinPreset(event, activePreset)
+        && (!favorites || favorites.has(event.id));
     }), sort);
     count.textContent = `${filtered.length} matching events`;
     summary.textContent = filtered.length ? `Showing ${filtered.length} events sorted by ${sort}.` : "No events match the current filters.";
     body.innerHTML = filtered.map(rowForEvent).join("");
+    syncFavoriteButtons();
     table.classList.toggle('is-compact', density === 'compact');
-    updateUrlState({ q, city, topic, format, sort, density, preset: activePreset, favorites: favoritesOnly ? '1' : '' });
+    updateUrlState({ q, city, topic, format, sort, density, preset: activePreset, favorites: favorites ? '1' : '' });
   }
 
   [search, cityFilter, topicFilter, formatFilter, sortSelect, densitySelect].forEach((element) => {
@@ -595,6 +595,9 @@ function renderTable({ events, meta }) {
     });
   });
   if (initial.preset) setActivePreset(presetButtons, initial.preset);
+  document.addEventListener('favoriteschange', () => {
+    if (document.querySelector('.preset-button.is-active[data-preset="favorites"]')) draw();
+  });
   draw();
 }
 
@@ -692,8 +695,12 @@ function renderMap({ events, meta }) {
     const topic = topicFilter.value;
     const format = formatFilter.value;
     const activePreset = presetButtons.find((button) => button.classList.contains("is-active"))?.dataset.preset || "";
-    const favoritesOnly = activePreset === 'favorites';
-    const filtered = points.filter((event) => (!city || event.city === city) && (!topic || event.topics.includes(topic)) && (!format || event.format === format) && (!activePreset || activePreset === 'favorites' || withinPreset(event, activePreset) || presetTopicValue(activePreset) === topic) && (!favoritesOnly || loadFavorites().has(event.id)));
+    const favorites = activePreset === 'favorites' ? loadFavorites() : null;
+    const filtered = points.filter((event) => (!city || event.city === city)
+      && (!topic || event.topics.includes(topic))
+      && (!format || event.format === format)
+      && withinPreset(event, activePreset)
+      && (!favorites || favorites.has(event.id)));
     clusterLayer.clearLayers();
     filtered.forEach((event) => {
       const marker = L.marker([event.lat, event.lng], { icon: mapMarkerIcon(event) });
@@ -708,7 +715,7 @@ function renderMap({ events, meta }) {
     } else {
       map.setView([-26.5, 134.0], 4);
     }
-    updateUrlState({ mapCity: city, mapTopic: topic, mapFormat: format, mapPreset: activePreset, favorites: favoritesOnly ? '1' : '' });
+    updateUrlState({ mapCity: city, mapTopic: topic, mapFormat: format, mapPreset: activePreset, favorites: favorites ? '1' : '' });
   }
 
   [cityFilter, topicFilter, formatFilter].forEach((element) => {
@@ -762,6 +769,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (page === "topics") renderTopics(data);
     if (page === "table") renderTable(data);
     if (page === "map") renderMap(data);
+    if (page !== "table") syncFavoriteButtons();
   } catch (error) {
     showPageError('Some event data could not be loaded. Please refresh and try again.');
   } finally {
@@ -770,5 +778,3 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 
 window.addEventListener("resize", syncTopbarOffset);
-  const favoritesPresetFromUrl = new URLSearchParams(window.location.search).get('favorites') === '1';
-  if (favoritesPresetFromUrl && !initial.preset) initial.preset = 'favorites';
