@@ -555,6 +555,8 @@ function renderModalContent(event) {
     <div class="chips">${event.topics.map(topicChip).join('')}</div>
     <div class="modal-actions actions">
       ${favoriteButton(event)}
+      <button class="button" type="button" data-copy-event>Copy event link</button>
+      <button class="button" type="button" data-export-event>Download .ics</button>
       <a class="button" href="${escapeHtml(event.canonical_url)}" target="_blank" rel="noreferrer">🔗 Source</a>
       <a class="button" href="https://www.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(event.title)}&dates=${toGCalDate(event.start)}/${toGCalDate(event.end || event.start)}&details=${encodeURIComponent(event.summary + " " + event.canonical_url)}&location=${encodeURIComponent(`${cleanVenue(event)}, ${event.city}`)}" target="_blank" rel="noreferrer">🗓️ Add</a>
     </div>
@@ -573,6 +575,15 @@ function syncFavoriteButtons() {
 }
 
 function initFavorites() {
+  function refresh() {
+    if (cachedData?.events) renderSavedEvents(cachedData.events);
+    syncFavoriteButtons();
+    document.dispatchEvent(new Event('favoriteschange'));
+  }
+  window.addEventListener('storage', event => {
+    if (event.key === FAVORITES_KEY || event.key === null) refresh();
+  });
+  window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
   document.addEventListener('click', (event) => {
     const button = event.target.closest('[data-favorite-id]');
     if (!button) return;
@@ -586,9 +597,7 @@ function initFavorites() {
     saveFavorites(favorites);
     const message = favorites.has(id) ? 'Saved event' : 'Removed from saved events';
     showToast(pageFavorites ? `${message} on this page only` : message);
-    if (cachedData?.events) renderSavedEvents(cachedData.events);
-    syncFavoriteButtons();
-    document.dispatchEvent(new Event('favoriteschange'));
+    refresh();
   });
 }
 
@@ -598,10 +607,33 @@ function initEventModal() {
   const content = shell.querySelector('#event-modal-content');
   let lastTrigger = null;
 
+  function openModal(id, trigger = null) {
+    const data = cachedData?.byId.get(id);
+    if (!data) {
+      updateUrlState({ event: "" });
+      showToast("This event is no longer listed.");
+      return;
+    }
+    lastTrigger = trigger;
+    updateUrlState({ event: id });
+    content.innerHTML = renderModalContent(data);
+    content.querySelector('[data-copy-event]').onclick = e => copyCurrentUrl(e.currentTarget);
+    content.querySelector('[data-export-event]').onclick = () => exportCalendar([data], "event");
+    shell.classList.add('is-open');
+    document.body.classList.add('modal-open');
+    syncFavoriteButtons();
+    shell.querySelector('.modal-close').focus();
+  }
+
   function closeModal() {
+    const id = getUrlState(["event"]).event;
+    updateUrlState({ event: "" });
     shell.classList.remove('is-open');
     document.body.classList.remove('modal-open');
-    if (lastTrigger) lastTrigger.focus();
+    const replacement = [...document.querySelectorAll('.detail-button')].find(button => button.dataset.event === id);
+    const target = lastTrigger?.isConnected ? lastTrigger : replacement || document.querySelector('main h1');
+    if (target?.matches("h1")) target.tabIndex = -1;
+    target?.focus();
   }
 
   function trapFocus(event) {
@@ -623,14 +655,7 @@ function initEventModal() {
   document.addEventListener('click', (event) => {
     const trigger = event.target.closest('.detail-button');
     if (trigger) {
-      lastTrigger = trigger;
-      const data = cachedData?.byId.get(trigger.dataset.event);
-      if (!data) return;
-      content.innerHTML = renderModalContent(data);
-      shell.classList.add('is-open');
-      document.body.classList.add('modal-open');
-      syncFavoriteButtons();
-      shell.querySelector('.modal-close').focus();
+      openModal(trigger.dataset.event, trigger);
       return;
     }
     if (event.target.closest('[data-close-modal="true"]')) closeModal();
@@ -641,6 +666,8 @@ function initEventModal() {
     if (event.key === 'Escape') closeModal();
     trapFocus(event);
   });
+  const initial = getUrlState(["event"]).event;
+  if (initial) openModal(initial);
 }
 
 function buildFilterOptions(values, formatter = (value) => value) {
@@ -681,6 +708,11 @@ function renderTable({ events, meta }) {
   if (!initial.topic && isTopicPreset(initial.preset)) topicFilter.value = presetTopicValue(initial.preset);
 
   const pageSize = 15;
+  const download = document.createElement("button");
+  download.type = "button";
+  download.className = "button";
+  download.id = "table-export";
+  shareButton.after(download);
   let page = Math.max(1, parseInt(initial.page, 10) || 1);
   const pager = document.createElement('nav');
   pager.className = 'event-pager';
@@ -714,6 +746,9 @@ function renderTable({ events, meta }) {
     const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
     page = Math.min(page, pages);
     const start = (page - 1) * pageSize;
+    download.disabled = !filtered.length;
+    download.textContent = `Export .ics (${filtered.length})`;
+    download.onclick = () => exportCalendar(filtered, "filtered");
     count.textContent = filtered.length ? `${start + 1}–${Math.min(start + pageSize, filtered.length)} of ${filtered.length} events` : "No matching events";
     summary.textContent = filtered.length ? "" : "Try a different search or reset the filters.";
     body.innerHTML = filtered.slice(start, start + pageSize).map(rowForEvent).join("");
@@ -932,7 +967,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   syncTopbarOffset();
   initMobileNav();
   initFavorites();
-  initEventModal();
   initActiveNav();
   initTheme();
   const labels = { search: "Search events", "city-filter": "City", "topic-filter": "Topic",
@@ -951,6 +985,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (page === "topics") renderTopics(data);
     if (page === "table") renderTable(data);
     if (page === "map") renderMap(data);
+    initEventModal();
     if (page !== "table") syncFavoriteButtons();
   } catch (error) {
     showPageError('Some event data could not be loaded. Please refresh and try again.');

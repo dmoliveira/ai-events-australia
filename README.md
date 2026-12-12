@@ -15,7 +15,8 @@ Created by **[Diego Marinho](https://dmoliveira.github.io/my-cv-public/cv/human/
 - event discovery across Australia, including capitals and nearby major hubs
 - city, topic, and upcoming-event views
 - A month grid with local event dates, per-day counts, city and saved filters, and shareable date links
-- Download the displayed day, all saved events or the full directory as `.ics`. Unknown end times are left unspecified.
+- Download one event, a day, all filtered table results, saved events or the full directory as `.ics`. Unknown end times are left unspecified.
+- Open Details to copy a link directly to an event. Saved lists stay in sync across tabs.
 - static site ready for **GitHub Pages** from `/docs`
 
 ## Open the site locally
