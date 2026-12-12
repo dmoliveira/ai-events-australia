@@ -756,7 +756,8 @@ function initEventModal(results) {
     document.body.classList.remove('modal-open');
     const replacement = [...document.querySelectorAll('.detail-button')].find(button => button.dataset.event === id);
     const target = lastTrigger?.isConnected ? lastTrigger : replacement ||
-      document.querySelector("#events-table-body .detail-button") || document.querySelector("#table-reset") || document.querySelector('main h1');
+      document.querySelector("#events-table-body .detail-button, #map-preview .detail-button") ||
+      document.querySelector("#table-reset, #map-reset") || document.querySelector('main h1');
     if (target?.matches("h1")) target.tabIndex = -1;
     target?.focus();
   }
@@ -1011,7 +1012,7 @@ function buildMapPoints(events) {
       const base = CITY_COORDS[event.city];
       const lat = base.lat + ((occurrence % 5) - 2) * 0.03;
       const lng = base.lng + ((Math.floor(occurrence / 5) % 5) - 2) * 0.03;
-      return { ...event, lat, lng };
+      return { event, lat, lng };
     });
 }
 
@@ -1048,20 +1049,13 @@ function renderMap({ events, meta }) {
   const preview = document.querySelector("#map-preview");
   const presetButtons = [...document.querySelectorAll(".map-preset-button")];
   if (!shell || !count || !cityFilter || !topicFilter || !formatFilter || !resetButton || !shareButton || !preview) return;
-  if (typeof L === "undefined") {
-    shell.innerHTML = `<div class="notice"><h3>Map unavailable</h3><p class="muted">The map library did not load. Please use the table or city views, or refresh the page to try again.</p></div>`;
-    count.textContent = 'Map unavailable';
-    preview.innerHTML = `<div class="muted">Try the table view or city view while the map is unavailable.</div>`;
-    return;
-  }
-
   cityFilter.innerHTML = `<option value="">All cities</option>${buildFilterOptions(Object.keys(meta.city_counts))}`;
   topicFilter.innerHTML = `<option value="">All topics</option>${buildFilterOptions(Object.keys(meta.topic_counts), (topic) => {
     const info = TOPIC_META[topic] || { label: topic, emoji: "🔹" };
     return `${info.emoji} ${info.label}`;
   })}`;
   formatFilter.innerHTML = `<option value="">All formats</option>${buildFilterOptions([...new Set(events.map((event) => event.format))])}`;
-  const initial = getUrlState(["mapCity", "mapTopic", "mapFormat", "mapPreset"]);
+  const initial = getUrlState(["mapCity", "mapTopic", "mapFormat", "mapPreset", "mapPage"]);
   const favoritesPresetFromUrl = new URLSearchParams(window.location.search).get('favorites') === '1';
   if (favoritesPresetFromUrl && !initial.mapPreset) initial.mapPreset = 'favorites';
   if (initial.mapCity) cityFilter.value = initial.mapCity;
@@ -1069,57 +1063,112 @@ function renderMap({ events, meta }) {
   if (initial.mapFormat) formatFilter.value = initial.mapFormat;
   if (!initial.mapTopic && isTopicPreset(initial.mapPreset)) topicFilter.value = presetTopicValue(initial.mapPreset);
 
+  for (const select of [cityFilter, topicFilter, formatFilter]) {
+    if (select.selectedIndex < 0) select.selectedIndex = 0;
+  }
   const points = buildMapPoints(events);
-  const map = L.map("events-map", { scrollWheelZoom: true }).setView([-26.5, 134.0], 4);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 18,
-    attribution: '&copy; OpenStreetMap contributors',
-  }).addTo(map);
-
-  const clusterLayer = typeof L.markerClusterGroup === "function"
-    ? L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 44 })
-    : L.layerGroup();
-  map.addLayer(clusterLayer);
-
-  function drawPreview(filtered) {
-    preview.innerHTML = filtered.slice(0, 6).map((event) => `
-      <div class="map-preview-item">
-        <strong>${event.title}</strong>
-        <div class="muted small">${event.city} • ${fmtDate(event.start, event.timezone)}</div>
-      </div>
-    `).join("") || `<div class="muted">No mapped events match the current filters.</div>`;
+  const markers = new Map();
+  let map, layer;
+  if (typeof L === "undefined") {
+    shell.parentElement.hidden = true;
+    shell.closest(".map-layout").classList.add("list-only");
+    document.querySelector(".map-legend").textContent = "The map could not load. Browse all matching events below.";
+  } else {
+    map = L.map(shell, { scrollWheelZoom: false }).setView([-26.5, 134.0], 4);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18, attribution: '&copy; OpenStreetMap contributors',
+    }).addTo(map);
+    layer = typeof L.markerClusterGroup === "function"
+      ? L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 44 })
+      : L.layerGroup();
+    map.addLayer(layer);
   }
 
-  function draw() {
+  const size = 6;
+  let page = Math.max(1, parseInt(initial.mapPage, 10) || 1);
+  let matches = [];
+  const heading = preview.parentElement.querySelector("h3");
+  heading.textContent = "Matching events";
+  heading.tabIndex = -1;
+  const pager = document.createElement("nav");
+  pager.className = "event-pager";
+  pager.setAttribute("aria-label", "Map result pages");
+  pager.innerHTML = '<button class="button" type="button">← Prev</button><span role="status"></span><button class="button" type="button">Next →</button>';
+  preview.after(pager);
+  const [previous, next] = pager.querySelectorAll("button");
+  function drawPreview() {
+    const pages = Math.max(1, Math.ceil(matches.length / size));
+    page = Math.min(page, pages);
+    const start = (page - 1) * size;
+    const focusIndex = [...preview.querySelectorAll(".favorite-button")].indexOf(document.activeElement);
+    preview.innerHTML = matches.slice(start, start + size).map((event) => `
+      <div class="map-preview-item">
+        <strong>${escapeHtml(event.title)}</strong>
+        <div class="muted small">${escapeHtml(event.city)} • ${fmtDate(event.start, event.timezone, event.end)}</div>
+        <div class="actions">${modalButton(event)}${favoriteButton(event)}</div>
+      </div>
+    `).join("") || `<div class="muted">No mapped events match the current filters.</div>`;
+    syncFavoriteButtons(preview);
+    if (focusIndex !== -1) {
+      const buttons = preview.querySelectorAll(".favorite-button");
+      (buttons[Math.min(focusIndex, buttons.length - 1)] || resetButton).focus();
+    }
+    pager.hidden = pages === 1;
+    previous.disabled = page === 1;
+    next.disabled = page === pages;
+    pager.querySelector("span").textContent = `${page} of ${pages}`;
+    shareButton.parentElement.querySelector(".manual-copy")?.remove();
+    updateUrlState({ mapPage: page > 1 ? page : "" });
+  }
+  for (const button of [previous, next]) button.onclick = () => {
+    page += button === previous ? -1 : 1;
+    drawPreview();
+    heading.focus();
+    heading.scrollIntoView({ block: "start" });
+  };
+
+  function draw(reset = true) {
     const city = cityFilter.value;
     const topic = topicFilter.value;
     const format = formatFilter.value;
     const activePreset = presetButtons.find((button) => button.classList.contains("is-active"))?.dataset.preset || "";
     const favorites = activePreset === 'favorites' ? loadFavorites() : null;
-    const filtered = points.filter((event) => (!city || event.city === city)
+    const filtered = points.filter(({ event }) => (!city || event.city === city)
       && (!topic || event.topics.includes(topic))
       && (!format || event.format === format)
       && withinPreset(event, activePreset)
       && (!favorites || favorites.has(event.id)));
-    clusterLayer.clearLayers();
-    filtered.forEach((event) => {
-      const marker = L.marker([event.lat, event.lng], { icon: mapMarkerIcon(event) });
-      marker.bindPopup(markerPopup(event));
-      clusterLayer.addLayer(marker);
-    });
-    count.textContent = `${filtered.length} mapped events`;
-    drawPreview(filtered);
-    if (filtered.length) {
-      const bounds = L.latLngBounds(filtered.map((event) => [event.lat, event.lng]));
-      map.fitBounds(bounds.pad(0.2));
-    } else {
-      map.setView([-26.5, 134.0], 4);
+    if (map) {
+      layer.clearLayers();
+      const visible = filtered.map(({ event, lat, lng }) => {
+        if (!markers.has(event)) {
+          const marker = L.marker([lat, lng], { icon: mapMarkerIcon(event), title: event.title });
+          marker.bindPopup(() => markerPopup(event));
+          markers.set(event, marker);
+        }
+        return markers.get(event);
+      });
+      if (layer.addLayers) layer.addLayers(visible);
+      else for (const marker of visible) layer.addLayer(marker);
+      if (visible.length) {
+        const bounds = L.latLngBounds(visible.map(marker => marker.getLatLng()));
+        map.fitBounds(bounds.pad(0.2), { maxZoom: 11 });
+      } else map.setView([-26.5, 134.0], 4);
     }
+    count.textContent = `${filtered.length} mapped events`;
+    matches = filtered.map(point => point.event);
+    if (reset) page = 1;
+    drawPreview();
     updateUrlState({ mapCity: city, mapTopic: topic, mapFormat: format, mapPreset: activePreset, favorites: favorites ? '1' : '' });
   }
 
   [cityFilter, topicFilter, formatFilter].forEach((element) => {
-    element.addEventListener("change", draw);
+    element.addEventListener("change", () => {
+      if (element === topicFilter && presetButtons.some(b => isTopicPreset(b.dataset.preset) && b.classList.contains("is-active"))) {
+        setActivePreset(presetButtons, "");
+      }
+      draw();
+    });
   });
   resetButton.addEventListener("click", () => {
     cityFilter.value = "";
@@ -1148,8 +1197,23 @@ function renderMap({ events, meta }) {
     });
   });
   setActivePreset(presetButtons, initial.mapPreset);
-
-  draw();
+  document.addEventListener("favoriteschange", () => {
+    if (document.querySelector('.map-preset-button.is-active[data-preset="favorites"]')) draw(false);
+  });
+  draw(false);
+  return {
+    get matches() { return matches; },
+    reveal(event) {
+      const index = matches.indexOf(event);
+      if (index < 0) return null;
+      const target = Math.floor(index / size) + 1;
+      if (target !== page) {
+        page = target;
+        drawPreview();
+      }
+      return preview.querySelectorAll(".detail-button")[index % size];
+    },
+  };
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -1172,8 +1236,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (page === "calendar") renderCalendar(data);
     if (page === "cities") renderCities(data);
     if (page === "topics") renderTopics(data);
-    const results = page === "table" ? renderTable(data) : null;
-    if (page === "map") renderMap(data);
+    const results = page === "table" ? renderTable(data) : page === "map" ? renderMap(data) : null;
     initEventModal(results);
     if (page !== "table") syncFavoriteButtons();
   } catch (error) {
