@@ -65,6 +65,7 @@ function initActiveNav() {
     const href = link.getAttribute('href') || '';
     const target = href.replace('./', '') || 'index.html';
     link.classList.toggle('is-active', target === current);
+    if (target === current) link.setAttribute('aria-current', 'page');
   });
 }
 
@@ -74,6 +75,7 @@ function ensureToast() {
     toast = document.createElement('div');
     toast.id = 'ui-toast';
     toast.className = 'toast';
+    toast.setAttribute('role', 'status');
     document.body.appendChild(toast);
   }
   return toast;
@@ -103,17 +105,19 @@ function applyTheme(theme) {
   root.dataset.theme = resolved;
   document.querySelectorAll(".theme-button").forEach((button) => {
     button.classList.toggle("is-active", button.dataset.themeOption === theme);
+    button.setAttribute("aria-pressed", String(button.dataset.themeOption === theme));
   });
 }
 
 function initTheme() {
-  const saved = localStorage.getItem(THEME_KEY) || "auto";
-  applyTheme(saved);
+  let saved;
+  try { saved = localStorage.getItem(THEME_KEY); } catch { /* Use the system preference. */ }
+  applyTheme(["light", "dark"].includes(saved) ? saved : "auto");
   document.querySelectorAll(".theme-button").forEach((button) => {
     button.addEventListener("click", () => {
       const theme = button.dataset.themeOption || "auto";
-      localStorage.setItem(THEME_KEY, theme);
       applyTheme(theme);
+      try { localStorage.setItem(THEME_KEY, theme); } catch { showToast("Theme changed for this page only"); }
     });
   });
 }
@@ -125,15 +129,17 @@ async function loadData() {
   ]);
   const [events, meta] = await Promise.all([eventsRes.json(), metaRes.json()]);
   events.sort((a, b) => new Date(a.start) - new Date(b.start));
-  return { events, meta };
+  return { events, meta, byId: new Map(events.map(event => [event.id, event])) };
 }
 
+const dateFormats = new Map();
 function fmtDate(value, timezone = "Australia/Sydney") {
-  return new Intl.DateTimeFormat("en-AU", {
-    dateStyle: "medium",
-    timeStyle: "short",
-    timeZone: timezone,
-  }).format(new Date(value));
+  if (!dateFormats.has(timezone)) {
+    dateFormats.set(timezone, new Intl.DateTimeFormat("en-AU", {
+      dateStyle: "medium", timeStyle: "short", timeZone: timezone,
+    }));
+  }
+  return dateFormats.get(timezone).format(new Date(value));
 }
 
 function topicChip(topic) {
@@ -158,20 +164,24 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
-function eventPayload(event) {
-  return encodeURIComponent(JSON.stringify(event));
-}
-
+let pageFavorites = null;
 function loadFavorites() {
+  if (pageFavorites) return new Set(pageFavorites);
   try {
-    return new Set(JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]'));
+    const ids = JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]');
+    return new Set(Array.isArray(ids) ? ids : []);
   } catch {
     return new Set();
   }
 }
 
 function saveFavorites(favorites) {
-  localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites]));
+  try {
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites]));
+    pageFavorites = null;
+  } catch {
+    pageFavorites = favorites;
+  }
 }
 
 let cachedData = null;
@@ -181,7 +191,7 @@ function favoriteButton(event) {
 }
 
 function modalButton(event, label = "Details") {
-  return `<button class="button detail-button" type="button" data-event="${eventPayload(event)}">ℹ️ ${label}</button>`;
+  return `<button class="button detail-button" type="button" data-event="${escapeHtml(event.id)}" aria-haspopup="dialog">ℹ️ ${label}</button>`;
 }
 
 function eventCard(event) {
@@ -291,7 +301,11 @@ function isTopicPreset(preset) {
 }
 
 function setActivePreset(buttons, activePreset) {
-  buttons.forEach((button) => button.classList.toggle("is-active", button.dataset.preset === activePreset));
+  buttons.forEach((button) => {
+    const active = button.dataset.preset === activePreset;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
 }
 
 function renderHome({ events, meta }) {
@@ -300,21 +314,24 @@ function renderHome({ events, meta }) {
   document.querySelector("#stats").innerHTML = `
     <div class="metric"><strong>${meta.event_count}</strong><span class="muted">curated events</span></div>
     <div class="metric"><strong>${meta.city_count}</strong><span class="muted">cities and hubs</span></div>
-    <div class="metric"><strong>${meta.featured_scope || "Australia-wide"}</strong><span class="muted">coverage</span></div>
+    <div class="metric"><strong>${meta.topic_count}</strong><span class="muted">topics</span></div>
   `;
-  document.querySelector("#next-callout").innerHTML = upcomingEvents.length ? eventCard(upcomingEvents[0]) : "";
-  document.querySelector("#next-events").innerHTML = upcomingEvents.slice(0, 6).map(eventCard).join("")
-    || '<p class="muted">No upcoming events are listed. <a href="./calendar.html">Browse past events</a>.</p>';
+  const archived = !upcomingEvents.length;
+  document.querySelector("#archive-note").hidden = !archived;
+  document.querySelector("#events-heading").textContent = archived ? "Recent events" : "Upcoming events";
+  const highlights = archived ? events.filter(e => new Date(e.start) < now).slice(-3).reverse() : upcomingEvents.slice(0, 3);
+  document.querySelector("#next-events").innerHTML = highlights.map(eventCard).join("");
+  const maxCount = Math.max(...Object.values(meta.city_counts));
   document.querySelector("#city-grid").innerHTML = Object.entries(meta.city_counts)
     .sort((a, b) => b[1] - a[1])
-    .map(([city, count]) => `<div class="card"><h3>${city}</h3><p class="muted">${count} curated events</p></div>`)
+    .map(([city, count]) => `<a class="city-row" href="./table.html?city=${encodeURIComponent(city)}&sort=recent"><span>${escapeHtml(city)}</span><span class="city-bar" style="--share:${100*count/maxCount}%"></span><strong>${count}</strong></a>`)
     .join("");
   document.querySelector("#topic-grid").innerHTML = Object.entries(meta.topic_counts)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 12)
     .map(([topic, count]) => {
       const info = TOPIC_META[topic] || { label: topic, emoji: "🔹" };
-      return `<div class="card"><h3>${info.emoji} ${info.label}</h3><p class="muted">${count} events</p></div>`;
+      return `<a class="card" href="./table.html?topic=${encodeURIComponent(topic)}&sort=recent"><h3>${info.emoji} ${escapeHtml(info.label)}</h3><span class="muted">${count} events</span></a>`;
     })
     .join("");
   renderSavedEvents(events);
@@ -335,6 +352,24 @@ function renderSavedEvents(events) {
   }
 }
 
+function renderGroups(selector, groups) {
+  const container = document.querySelector(selector);
+  container.replaceChildren();
+  for (const [label, events] of groups) {
+    const group = document.createElement("details");
+    group.className = "event-group";
+    group.innerHTML = `<summary>${escapeHtml(label)} <span class="muted">${events.length} events</span></summary><div class="grid cards"></div>`;
+    const cards = group.querySelector(".grid");
+    group.addEventListener("toggle", () => {
+      if (group.open && !cards.childElementCount) {
+        cards.innerHTML = events.map(eventCard).join("");
+        syncFavoriteButtons();
+      }
+    });
+    container.append(group);
+  }
+}
+
 function renderCalendar({ events }) {
   const groups = new Map();
   events.forEach((event) => {
@@ -342,33 +377,25 @@ function renderCalendar({ events }) {
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(event);
   });
-  document.querySelector("#calendar-groups").innerHTML = Array.from(groups.entries())
-    .map(([month, monthEvents]) => {
-      const heading = new Intl.DateTimeFormat("en-AU", { month: "long", year: "numeric" }).format(new Date(`${month}-01T00:00:00`));
-      return `<div class="month-group"><div class="section-header"><h2>${heading}</h2><span class="muted">${monthEvents.length} events</span></div><div class="grid cards">${monthEvents.map(eventCard).join("")}</div></div>`;
-    })
-    .join("");
+  const format = new Intl.DateTimeFormat("en-AU", { month: "long", year: "numeric" });
+  renderGroups("#calendar-groups", Array.from(groups, ([month, items]) =>
+    [format.format(new Date(`${month}-01T00:00:00`)), items]));
 }
 
 function renderCities({ events, meta }) {
-  document.querySelector("#city-lists").innerHTML = Object.keys(meta.city_counts)
+  renderGroups("#city-lists", Object.keys(meta.city_counts)
     .sort((a, b) => meta.city_counts[b] - meta.city_counts[a])
-    .map((city) => {
-      const cityEvents = events.filter((event) => event.city === city);
-      return `<section class="panel"><div class="section-header"><h2>${city}</h2><span class="muted">${cityEvents.length} events</span></div><div class="grid cards">${cityEvents.map(eventCard).join("")}</div></section>`;
-    })
-    .join("");
+    .map(city => [city, events.filter(event => event.city === city)]));
 }
 
 function renderTopics({ events, meta }) {
-  document.querySelector("#topic-lists").innerHTML = Object.keys(meta.topic_counts)
+  renderGroups("#topic-lists", Object.keys(meta.topic_counts)
     .sort((a, b) => meta.topic_counts[b] - meta.topic_counts[a])
     .map((topic) => {
       const info = TOPIC_META[topic] || { label: topic, emoji: "🔹" };
       const topicEvents = events.filter((event) => event.topics.includes(topic));
-      return `<section class="panel"><div class="section-header"><h2>${info.emoji} ${info.label}</h2><span class="muted">${topicEvents.length} events</span></div><div class="grid cards">${topicEvents.map(eventCard).join("")}</div></section>`;
-    })
-    .join("");
+      return [`${info.emoji} ${info.label}`, topicEvents];
+    }));
 }
 
 function rowForEvent(event) {
@@ -436,12 +463,12 @@ function initFavorites() {
     const favorites = loadFavorites();
     if (favorites.has(id)) {
       favorites.delete(id);
-      showToast('Removed from saved events');
     } else {
       favorites.add(id);
-      showToast('Saved event');
     }
     saveFavorites(favorites);
+    const message = favorites.has(id) ? 'Saved event' : 'Removed from saved events';
+    showToast(pageFavorites ? `${message} on this page only` : message);
     if (cachedData?.events) renderSavedEvents(cachedData.events);
     syncFavoriteButtons();
     document.dispatchEvent(new Event('favoriteschange'));
@@ -480,12 +507,13 @@ function initEventModal() {
     const trigger = event.target.closest('.detail-button');
     if (trigger) {
       lastTrigger = trigger;
-      const data = JSON.parse(decodeURIComponent(trigger.dataset.event));
+      const data = cachedData?.byId.get(trigger.dataset.event);
+      if (!data) return;
       content.innerHTML = renderModalContent(data);
       shell.classList.add('is-open');
       document.body.classList.add('modal-open');
       syncFavoriteButtons();
-      card.focus();
+      shell.querySelector('.modal-close').focus();
       return;
     }
     if (event.target.closest('[data-close-modal="true"]')) closeModal();
@@ -524,7 +552,7 @@ function renderTable({ events, meta }) {
     return `${info.emoji} ${info.label}`;
   })}`;
   formatFilter.innerHTML = `<option value="">All formats</option>${buildFilterOptions([...new Set(events.map((event) => event.format))])}`;
-  const initial = getUrlState(["q", "city", "topic", "format", "sort", "preset", "density"]);
+  const initial = getUrlState(["q", "city", "topic", "format", "sort", "preset", "density", "page"]);
   const favoritesPresetFromUrl = new URLSearchParams(window.location.search).get('favorites') === '1';
   if (favoritesPresetFromUrl && !initial.preset) initial.preset = 'favorites';
   if (initial.q) search.value = initial.q;
@@ -535,7 +563,20 @@ function renderTable({ events, meta }) {
   if (initial.density) densitySelect.value = initial.density;
   if (!initial.topic && isTopicPreset(initial.preset)) topicFilter.value = presetTopicValue(initial.preset);
 
-  function draw() {
+  const pageSize = 15;
+  let page = Math.max(1, parseInt(initial.page, 10) || 1);
+  const pager = document.createElement('nav');
+  pager.className = 'event-pager';
+  pager.setAttribute('aria-label', 'Event pages');
+  pager.innerHTML = '<button class="button" type="button">← Previous</button><span role="status"></span><button class="button" type="button">Next →</button>';
+  table.parentElement.after(pager);
+  const [previous, next] = pager.querySelectorAll('button');
+  const searchIndex = new Map(events.map(event => [event.id,
+    [event.title, event.summary, event.city, event.organizer, cleanVenue(event), ...event.topics].join(" ").toLowerCase()]));
+  count.setAttribute("role", "status");
+
+  function draw(reset = true) {
+    if (reset) page = 1;
     const q = search.value.trim().toLowerCase();
     const city = cityFilter.value;
     const topic = topicFilter.value;
@@ -545,25 +586,42 @@ function renderTable({ events, meta }) {
     const activePreset = presetButtons.find((button) => button.classList.contains("is-active"))?.dataset.preset || "";
     const favorites = activePreset === 'favorites' ? loadFavorites() : null;
     const filtered = sortEvents(events.filter((event) => {
-      const haystack = [event.title, event.summary, event.city, event.organizer, cleanVenue(event), ...(event.topics || [])].join(" ").toLowerCase();
-      return (!q || haystack.includes(q))
+      return (!q || searchIndex.get(event.id).includes(q))
         && (!city || event.city === city)
         && (!topic || event.topics.includes(topic))
         && (!format || event.format === format)
         && withinPreset(event, activePreset)
         && (!favorites || favorites.has(event.id));
     }), sort);
-    count.textContent = `${filtered.length} matching events`;
-    summary.textContent = filtered.length ? `Showing ${filtered.length} events sorted by ${sort}.` : "No events match the current filters.";
-    body.innerHTML = filtered.map(rowForEvent).join("");
+    const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
+    page = Math.min(page, pages);
+    const start = (page - 1) * pageSize;
+    count.textContent = filtered.length ? `${start + 1}–${Math.min(start + pageSize, filtered.length)} of ${filtered.length} events` : "No matching events";
+    summary.textContent = filtered.length ? "" : "Try a different search or reset the filters.";
+    body.innerHTML = filtered.slice(start, start + pageSize).map(rowForEvent).join("");
+    pager.hidden = pages === 1;
+    previous.disabled = page === 1;
+    next.disabled = page === pages;
+    pager.querySelector('span').textContent = `Page ${page} of ${pages}`;
     syncFavoriteButtons();
     table.classList.toggle('is-compact', density === 'compact');
-    updateUrlState({ q, city, topic, format, sort, density, preset: activePreset, favorites: favorites ? '1' : '' });
+    updateUrlState({ q, city, topic, format, sort, density, page: page > 1 ? page : '', preset: activePreset, favorites: favorites ? '1' : '' });
   }
 
+  [previous, next].forEach(button => button.addEventListener('click', () => {
+    page += button === previous ? -1 : 1;
+    draw(false);
+    table.tabIndex = -1;
+    table.focus({ preventScroll: true });
+    table.scrollIntoView({ block: 'start' });
+  }));
   [search, cityFilter, topicFilter, formatFilter, sortSelect, densitySelect].forEach((element) => {
-    element.addEventListener("input", draw);
-    element.addEventListener("change", draw);
+    element.addEventListener(element === search ? "input" : "change", () => {
+      if (element === topicFilter && presetButtons.some(b => isTopicPreset(b.dataset.preset) && b.classList.contains('is-active'))) {
+        setActivePreset(presetButtons, "");
+      }
+      draw(element !== densitySelect);
+    });
   });
   resetButton.addEventListener("click", () => {
     search.value = "";
@@ -594,11 +652,11 @@ function renderTable({ events, meta }) {
       draw();
     });
   });
-  if (initial.preset) setActivePreset(presetButtons, initial.preset);
+  setActivePreset(presetButtons, initial.preset);
   document.addEventListener('favoriteschange', () => {
-    if (document.querySelector('.preset-button.is-active[data-preset="favorites"]')) draw();
+    if (document.querySelector('.preset-button.is-active[data-preset="favorites"]')) draw(false);
   });
-  draw();
+  draw(false);
 }
 
 function buildMapPoints(events) {
@@ -747,7 +805,7 @@ function renderMap({ events, meta }) {
       draw();
     });
   });
-  if (initial.mapPreset) setActivePreset(presetButtons, initial.mapPreset);
+  setActivePreset(presetButtons, initial.mapPreset);
 
   draw();
 }
@@ -759,6 +817,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   initEventModal();
   initActiveNav();
   initTheme();
+  const labels = { search: "Search events", "city-filter": "City", "topic-filter": "Topic",
+    "format-filter": "Format", sort: "Sort events", density: "Table density" };
+  for (const [name, label] of Object.entries(labels)) {
+    document.querySelector(`#table-${name}, #map-${name}`)?.setAttribute("aria-label", label);
+  }
   try {
     const data = await loadData();
     cachedData = data;

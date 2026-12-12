@@ -32,38 +32,31 @@
       <section class="hero hero-home-compact">
         <div class="hero-grid hero-grid-home">
           <div class="hero-card hero-copy">
-            <div class="eyebrow">🤖 AI • 🧠 ML • 📊 Data • ✨ Generative AI</div>
-            <h1>Australia’s cool little map of AI and data events.</h1>
-            <p class="muted">Curated public directory of 2025–2026 events across Australia, covering capitals and major nearby hubs.</p>
+            <div class="eyebrow">Australia &nbsp; / &nbsp; Event directory</div>
+            <h1>AI &amp; data events<br>across Australia</h1>
+            <p>Find workshops, talks and meetups by topic, city or organiser.</p>
+            <form class="event-search" role="search" action="./table.html">
+              <input name="q" type="search" aria-label="Search events" placeholder="Try Python or Sydney">
+              <button class="button" type="submit">Search</button>
+            </form>
             <div id="stats" class="stats loading-block"></div>
-            <div class="chips">
-              <span class="chip">🇦🇺 Australia-wide</span>
-              <span class="chip">🗺️ Map view</span>
-              <span class="chip">📋 Table view</span>
-              <span class="chip">🗓️ Calendar export</span>
-            </div>
-            <div class="quick-links">
-              <a class="button" href="./table.html?preset=week&sort=upcoming">⚡ This week</a>
-              <a class="button" href="./table.html?preset=month&sort=upcoming">🗓️ This month</a>
-              <a class="button" href="./table.html?preset=genai&sort=upcoming">✨ GenAI only</a>
-              <a class="button" href="./map.html?mapPreset=ai">🤖 Explore AI on map</a>
-            </div>
           </div>
-          <div class="hero-side-rail">
-            <div id="next-callout" class="loading-card"></div>
-            <div class="notice compact-notice">
-              <h3>Quick scan</h3>
-              <p class="muted">Use Map for geographic discovery, Table for dense scanning, and Saved events to keep a short shortlist.</p>
+          <div class="hero-card">
+            <div class="section-header">
+              <h2>Explore by city</h2>
+              <a href="./map.html">View map →</a>
             </div>
+            <div id="city-grid" class="loading-grid"></div>
           </div>
         </div>
       </section>
 
       <section>
         <div class="section-header">
-          <h2>⏭️ What comes next</h2>
+          <h2 id="events-heading">Upcoming events</h2>
           <a class="top-link" href="./calendar.html">See full calendar</a>
         </div>
+        <p id="archive-note" class="muted" hidden>No upcoming dates are listed. These are the latest events in the archive.</p>
         <div id="next-events" class="grid cards loading-grid"></div>
       </section>
 
@@ -77,25 +70,7 @@
 
       <section>
         <div class="section-header">
-          <h2>🗺️ Explore the map</h2>
-          <a class="top-link" href="./map.html">Open map view</a>
-        </div>
-        <div class="notice">
-          <p class="muted">Use the map to explore event clusters across Australia, then jump into table, city, or calendar views for detail.</p>
-        </div>
-      </section>
-
-      <section>
-        <div class="section-header">
-          <h2>🏙️ By city</h2>
-          <a class="top-link" href="./cities.html">Open city view</a>
-        </div>
-        <div id="city-grid" class="city-highlight loading-grid"></div>
-      </section>
-
-      <section>
-        <div class="section-header">
-          <h2>🎯 Popular topics</h2>
+          <h2>Popular topics</h2>
           <a class="top-link" href="./topics.html">Open topic view</a>
         </div>
         <div id="topic-grid" class="grid cards loading-grid"></div>
