@@ -308,7 +308,8 @@ main section { padding: 14px 0 28px; }
   position: fixed;
   right: 18px;
   bottom: 18px;
-  z-index: 100;
+  z-index: 130;
+  max-width: calc(100% - 36px);
   padding: 12px 14px;
   border-radius: 14px;
   border: 1px solid var(--line);
@@ -351,10 +352,22 @@ body.modal-open { overflow: hidden; }
   box-shadow: var(--shadow);
 }
 
+.modal-toolbar {
+  position: sticky;
+  top: -24px;
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  margin: -14px 0 8px;
+  background: var(--panel-solid);
+  z-index: 1;
+}
+.modal-nav:not([hidden]) { display: flex; gap: 10px; align-items: center; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.modal-nav .button { min-width: 42px; min-height: 42px; padding: 6px; }
+.modal-nav .button:disabled { opacity: .45; cursor: default; }
+.manual-copy { width: 100%; min-width: 0; flex-basis: 100%; border: 1px solid var(--line); background: var(--chip); color: var(--text); padding: 12px; border-radius: 12px; }
 .modal-close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
+  margin-left: auto;
   border: 1px solid var(--line);
   background: var(--chip);
   color: var(--text);

@@ -18,6 +18,7 @@ Created by **[Diego Marinho](https://dmoliveira.github.io/my-cv-public/cv/human/
 - Jump between event days with the arrow keys, export the selected month or open its filtered table. The table shows the newest dates first when the whole directory is archival.
 - Download one event, a day, all filtered table results, saved events or the full directory as `.ics`. Unknown end times are left unspecified.
 - Open Details to copy a link directly to an event. Saved lists stay in sync across tabs.
+- In the table, open a result and use ← or → to browse the filtered events across pages. Escape returns to the current row. If automatic copying is blocked, the link appears selected for manual copying.
 - static site ready for **GitHub Pages** from `/docs`
 
 ## Open the site locally

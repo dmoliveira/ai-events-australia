@@ -283,21 +283,24 @@ function updateUrlState(state) {
   if (next !== location.pathname + location.search + location.hash) history.replaceState(history.state, "", next);
 }
 
-function copyCurrentUrl(button) {
-  const previous = button.textContent;
-  const done = () => {
-    button.textContent = "Copied";
+async function copyCurrentUrl(button) {
+  const url = location.href;
+  try {
+    await navigator.clipboard.writeText(url);
     showToast('Shareable link copied');
-    setTimeout(() => { button.textContent = previous; }, 1200);
-  };
-  const fail = () => {
-    button.textContent = previous;
-    showToast('Copy failed — copy from address bar');
-  };
-  if (navigator.clipboard?.writeText) {
-    navigator.clipboard.writeText(window.location.href).then(done).catch(fail);
-  } else {
-    fail();
+  } catch {
+    if (!button.isConnected || url !== location.href) return;
+    let input = button.parentElement.querySelector(".manual-copy");
+    if (!input) {
+      input = document.createElement("input");
+      input.className = "manual-copy";
+      input.readOnly = true;
+      input.setAttribute("aria-label", "Link to copy");
+      button.after(input);
+    }
+    input.value = url;
+    input.select();
+    showToast("Select and copy this link");
   }
 }
 
@@ -597,7 +600,14 @@ function ensureModalShell() {
   shell.innerHTML = `
     <div class="modal-backdrop" data-close-modal="true"></div>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" tabindex="-1">
-      <button class="modal-close" type="button" aria-label="Close details" data-close-modal="true">✕</button>
+      <div class="modal-toolbar">
+        <div class="modal-nav" hidden>
+          <button class="button" type="button" aria-label="Previous event" aria-keyshortcuts="ArrowLeft">←</button>
+          <span role="status"></span>
+          <button class="button" type="button" aria-label="Next event" aria-keyshortcuts="ArrowRight">→</button>
+        </div>
+        <button class="modal-close" type="button" aria-label="Close details" data-close-modal="true">✕</button>
+      </div>
       <div id="event-modal-content"></div>
     </div>
   `;
@@ -623,11 +633,12 @@ function renderModalContent(event) {
   `;
 }
 
-function syncFavoriteButtons() {
+function syncFavoriteButtons(root = document) {
   const favorites = loadFavorites();
-  document.querySelectorAll('[data-favorite-id]').forEach((button) => {
+  root.querySelectorAll('[data-favorite-id]').forEach((button) => {
     const id = button.getAttribute('data-favorite-id');
     const active = favorites.has(id);
+    if (button.getAttribute("aria-pressed") === String(active)) return;
     button.setAttribute('aria-pressed', String(active));
     button.classList.toggle('is-favorite', active);
     button.textContent = active ? '★ Saved' : '☆ Save';
@@ -661,11 +672,36 @@ function initFavorites() {
   });
 }
 
-function initEventModal() {
+function initEventModal(results) {
   const shell = ensureModalShell();
   const card = shell.querySelector('.modal-card');
   const content = shell.querySelector('#event-modal-content');
   let lastTrigger = null;
+  const nav = shell.querySelector(".modal-nav");
+  const [previous, next] = nav.querySelectorAll("button");
+  const close = shell.querySelector(".modal-close");
+  let current;
+  function syncNav() {
+    if (!results || !current) return;
+    const index = results.matches.indexOf(current);
+    nav.hidden = index < 0 || results.matches.length < 2;
+    previous.disabled = index <= 0;
+    next.disabled = index >= results.matches.length - 1;
+    nav.querySelector("span").textContent = `${index + 1} of ${results.matches.length}`;
+  }
+  function move(step) {
+    if (nav.hidden) return;
+    const index = results.matches.indexOf(current);
+    const target = results.matches[index + step];
+    if (!target) return;
+    const active = document.activeElement;
+    openModal(target.id);
+    const fallback = step > 0 ? previous : next;
+    (active.isConnected && !active.disabled ? active : fallback).focus({ preventScroll: true });
+  }
+  previous.onclick = () => move(-1);
+  next.onclick = () => move(1);
+  document.addEventListener("favoriteschange", syncNav);
 
   function openModal(id, trigger = null) {
     const data = cachedData?.byId.get(id);
@@ -674,24 +710,29 @@ function initEventModal() {
       showToast("This event is no longer listed.");
       return;
     }
-    lastTrigger = trigger;
+    current = data;
+    lastTrigger = results?.reveal(data) || trigger;
     updateUrlState({ event: id });
     content.innerHTML = renderModalContent(data);
     content.querySelector('[data-copy-event]').onclick = e => copyCurrentUrl(e.currentTarget);
     content.querySelector('[data-export-event]').onclick = () => exportCalendar([data], "event");
     shell.classList.add('is-open');
     document.body.classList.add('modal-open');
-    syncFavoriteButtons();
-    shell.querySelector('.modal-close').focus();
+    syncFavoriteButtons(content);
+    syncNav();
+    card.scrollTop = 0;
+    close.focus({ preventScroll: true });
   }
 
   function closeModal() {
     const id = getUrlState(["event"]).event;
+    current = null;
     updateUrlState({ event: "" });
     shell.classList.remove('is-open');
     document.body.classList.remove('modal-open');
     const replacement = [...document.querySelectorAll('.detail-button')].find(button => button.dataset.event === id);
-    const target = lastTrigger?.isConnected ? lastTrigger : replacement || document.querySelector('main h1');
+    const target = lastTrigger?.isConnected ? lastTrigger : replacement ||
+      document.querySelector("#events-table-body .detail-button") || document.querySelector("#table-reset") || document.querySelector('main h1');
     if (target?.matches("h1")) target.tabIndex = -1;
     target?.focus();
   }
@@ -699,7 +740,7 @@ function initEventModal() {
   function trapFocus(event) {
     if (!shell.classList.contains('is-open') || event.key !== 'Tab') return;
     const focusables = [...card.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
-      .filter((el) => !el.hasAttribute('disabled'));
+      .filter((el) => !el.disabled && !el.closest("[hidden]"));
     if (!focusables.length) return;
     const first = focusables[0];
     const last = focusables[focusables.length - 1];
@@ -724,6 +765,11 @@ function initEventModal() {
   document.addEventListener('keydown', (event) => {
     if (!shell.classList.contains('is-open')) return;
     if (event.key === 'Escape') closeModal();
+    if (!nav.hidden && !event.altKey && !event.metaKey && !event.ctrlKey && !event.shiftKey &&
+        !event.target.matches("input") && ["ArrowLeft", "ArrowRight"].includes(event.key)) {
+      event.preventDefault();
+      move(event.key === "ArrowLeft" ? -1 : 1);
+    }
     trapFocus(event);
   });
   const initial = getUrlState(["event"]).event;
@@ -800,8 +846,9 @@ function renderTable({ events, meta }) {
   count.setAttribute("role", "status");
   const rows = new Map();
   const datePresets = ["week", "month", "30days"];
+  let filtered = [];
 
-  function draw(reset = true) {
+  function draw(reset = true, reuse = false) {
     if (reset) page = 1;
     const q = search.value.trim().toLowerCase();
     const words = q.split(/\s+/);
@@ -812,7 +859,7 @@ function renderTable({ events, meta }) {
     const density = densitySelect.value;
     const activePreset = presetButtons.find((button) => button.classList.contains("is-active"))?.dataset.preset || "";
     const favorites = activePreset === 'favorites' ? loadFavorites() : null;
-    const filtered = sortEvents(events.filter((event) => {
+    if (!reuse) filtered = sortEvents(events.filter((event) => {
       return words.every(word => searchIndex.get(event.id).includes(word))
         && (!city || event.city === city)
         && (!period.value || event.start.startsWith(period.value))
@@ -821,6 +868,7 @@ function renderTable({ events, meta }) {
         && withinPreset(event, activePreset)
         && (!favorites || favorites.has(event.id));
     }), sort);
+    shareButton.parentElement.querySelector(".manual-copy")?.remove();
     const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
     page = Math.min(page, pages);
     const start = (page - 1) * pageSize;
@@ -862,7 +910,7 @@ function renderTable({ events, meta }) {
 
   [previous, next].forEach(button => button.addEventListener('click', () => {
     page += button === previous ? -1 : 1;
-    draw(false);
+    draw(false, true);
     table.tabIndex = -1;
     table.focus({ preventScroll: true });
     table.scrollIntoView({ block: 'start' });
@@ -875,7 +923,7 @@ function renderTable({ events, meta }) {
       if (element === period && presetButtons.some(b => datePresets.includes(b.dataset.preset) && b.classList.contains("is-active"))) {
         setActivePreset(presetButtons, "");
       }
-      draw(element !== densitySelect);
+      draw(element !== densitySelect, element === densitySelect);
     });
   });
   resetButton.addEventListener("click", () => {
@@ -914,6 +962,19 @@ function renderTable({ events, meta }) {
     if (document.querySelector('.preset-button.is-active[data-preset="favorites"]')) draw(false);
   });
   draw(false);
+  return {
+    get matches() { return filtered; },
+    reveal(event) {
+      const index = filtered.indexOf(event);
+      if (index < 0) return null;
+      const target = Math.floor(index / pageSize) + 1;
+      if (target !== page) {
+        page = target;
+        draw(false, true);
+      }
+      return rows.get(event.id).querySelector(".detail-button");
+    },
+  };
 }
 
 function buildMapPoints(events) {
@@ -1087,9 +1148,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (page === "calendar") renderCalendar(data);
     if (page === "cities") renderCities(data);
     if (page === "topics") renderTopics(data);
-    if (page === "table") renderTable(data);
+    const results = page === "table" ? renderTable(data) : null;
     if (page === "map") renderMap(data);
-    initEventModal();
+    initEventModal(results);
     if (page !== "table") syncFavoriteButtons();
   } catch (error) {
     showPageError('Could not load the event directory.');
