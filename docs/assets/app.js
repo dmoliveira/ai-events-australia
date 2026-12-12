@@ -161,13 +161,27 @@ async function loadData() {
 }
 
 const dateFormats = new Map();
-function fmtDate(value, timezone = "Australia/Sydney") {
+function fmtDate(value, timezone = "Australia/Sydney", end) {
   if (!dateFormats.has(timezone)) {
     dateFormats.set(timezone, new Intl.DateTimeFormat("en-AU", {
       dateStyle: "medium", timeStyle: "short", timeZone: timezone,
     }));
   }
-  return dateFormats.get(timezone).format(new Date(value));
+  const formatter = dateFormats.get(timezone);
+  const start = new Date(value);
+  if (end && formatter.formatRange && Date.parse(end) > start.getTime()) {
+    return formatter.formatRange(start, new Date(end));
+  }
+  return formatter.format(start);
+}
+
+const viewerZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+function eventTimes(event) {
+  const venue = fmtDate(event.start, event.timezone, event.end);
+  const local = fmtDate(event.start, viewerZone, event.end);
+  const label = zone => zone.split("/").at(-1).replaceAll("_", " ");
+  const also = local !== venue ? `<br>Your time (${escapeHtml(label(viewerZone))}): ${local}` : "";
+  return `${venue} · ${escapeHtml(label(event.timezone || "Australia/Sydney"))} time${also}`;
 }
 
 function topicChip(topic) {
@@ -404,25 +418,34 @@ function renderGroups(selector, groups) {
 
 // Subset the published calendar so every export uses the same stable event IDs and timestamps.
 let calendarSource;
+async function loadCalendar() {
+  const response = await fetch("./data/all-events.ics");
+  if (!response.ok) throw new Error();
+  const [header, ...blocks] = (await response.text()).replace(/\r?\n/g, "\r\n").split(/^BEGIN:VEVENT(?=\r\n)/m);
+  const index = new Map();
+  if (!header.startsWith("BEGIN:VCALENDAR") || !blocks.at(-1)?.includes("END:VCALENDAR")) throw new Error();
+  for (const block of blocks) {
+    const end = block.search(/^END:VEVENT\r?$/m);
+    const uid = block.replace(/\r?\n[ \t]/g, "").match(/^UID:(.+)$/m)?.[1];
+    if (end < 0 || !uid || index.has(uid)) throw new Error();
+    index.set(uid, "BEGIN:VEVENT" + block.slice(0, end) + "END:VEVENT\r\n");
+  }
+  return { header, index };
+}
+
 async function exportCalendar(events, label) {
+  const source = calendarSource ??= loadCalendar();
   try {
-    if (!calendarSource) {
-      const response = await fetch("./data/all-events.ics");
-      if (!response.ok) throw new Error();
-      calendarSource = await response.text();
-    }
-    const ids = new Set(events.map(event => `${event.id}@ai-events-australia`));
-    const [header, ...blocks] = calendarSource.split(/^BEGIN:VEVENT/m);
-    const matches = blocks.filter(block => ids.has(block.replace(/\r?\n /g, "").match(/^UID:(.+)$/m)?.[1]));
-    if (!matches.length || matches.length !== ids.size) throw new Error();
-    const body = matches.map(block => "BEGIN:VEVENT" + block.split(/^END:VEVENT/m)[0] + "END:VEVENT\r\n").join("");
+    const { header, index } = await source;
+    const matches = events.map(event => index.get(`${event.id}@ai-events-australia`));
+    if (!matches.length || matches.some(block => !block)) throw new Error();
     const link = document.createElement("a");
     link.download = `ai-events-${label}.ics`;
-    link.href = URL.createObjectURL(new Blob([header, body, "END:VCALENDAR\r\n"], { type: "text/calendar;charset=utf-8" }));
+    link.href = URL.createObjectURL(new Blob([header, ...matches, "END:VCALENDAR\r\n"], { type: "text/calendar;charset=utf-8" }));
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   } catch {
-    calendarSource = null;
+    if (calendarSource === source) calendarSource = null;
     showToast("Calendar export unavailable. Please try again.");
   }
 }
@@ -620,7 +643,8 @@ function renderModalContent(event) {
     <div class="eyebrow">${escapeHtml(event.emoji)} ${escapeHtml(event.city)}, ${escapeHtml(event.state)}</div>
     <h2 id="event-modal-title">${escapeHtml(event.title)}</h2>
     <p class="muted">${escapeHtml(event.summary)}</p>
-    <div class="meta"><span>${escapeHtml(fmtDate(event.start, event.timezone))}</span><span>•</span><span>${escapeHtml(event.format)}</span><span>•</span><span>${escapeHtml(event.organizer)}</span></div>
+    <p>${eventTimes(event)}</p>
+    <div class="meta"><span>${escapeHtml(event.format)}</span><span>•</span><span>${escapeHtml(event.organizer)}</span></div>
     <div class="meta"><span>📍 ${escapeHtml(cleanVenue(event))}</span></div>
     <div class="chips">${event.topics.map(topicChip).join('')}</div>
     <div class="modal-actions actions">
