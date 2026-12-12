@@ -14,7 +14,8 @@ Created by **[Diego Marinho](https://dmoliveira.github.io/my-cv-public/cv/human/
 - curated launch dataset of Australia-relevant AI/data/ML events
 - event discovery across Australia, including capitals and nearby major hubs
 - city, topic, and upcoming-event views
-- calendar-style browsing plus `.ics` export
+- A month grid with local event dates, per-day counts, city and saved filters, and shareable date links
+- Download the displayed day, all saved events or the full directory as `.ics`. Unknown end times are left unspecified.
 - static site ready for **GitHub Pages** from `/docs`
 
 ## Open the site locally

@@ -74,6 +74,22 @@ def esc(value: str) -> str:
     )
 
 
+def fold_line(line: str) -> str:
+    """Fold at 75 octets including the continuation space, without splitting UTF-8."""
+    parts = []
+    size = 0
+    start = 0
+    for index, char in enumerate(line):
+        width = len(char.encode("utf-8"))
+        if size + width > 75 or (size + width == 75 and char == " "):
+            parts.append(line[start:index])
+            start = index
+            size = 1
+        size += width
+    parts.append(line[start:])
+    return "\r\n ".join(parts)
+
+
 def build_ics(events: list[dict]) -> None:
     lines = [
         "BEGIN:VCALENDAR",
@@ -83,13 +99,10 @@ def build_ics(events: list[dict]) -> None:
         "METHOD:PUBLISH",
     ]
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
-    for event in sorted(events, key=lambda item: item["start"]):
+    for event in sorted(events, key=lambda item: parse_dt(item["start"])):
         dtstart = parse_dt(event["start"]).astimezone(UTC).strftime("%Y%m%dT%H%M%SZ")
-        dtend = (
-            parse_dt(event.get("end") or event["start"])
-            .astimezone(UTC)
-            .strftime("%Y%m%dT%H%M%SZ")
-        )
+        end = event.get("end")
+        dtend = parse_dt(end).astimezone(UTC).strftime("%Y%m%dT%H%M%SZ") if end else None
         location = ", ".join(
             part
             for part in [event.get("venue_name"), event["city"], event["state"]]
@@ -101,7 +114,7 @@ def build_ics(events: list[dict]) -> None:
                 f"UID:{event['id']}@ai-events-australia",
                 f"DTSTAMP:{stamp}",
                 f"DTSTART:{dtstart}",
-                f"DTEND:{dtend}",
+                *([f"DTEND:{dtend}"] if dtend else []),
                 f"SUMMARY:{esc(event['title'])}",
                 f"DESCRIPTION:{esc(event['summary'] + ' Source: ' + event['canonical_url'])}",
                 f"LOCATION:{esc(location)}",
@@ -110,7 +123,7 @@ def build_ics(events: list[dict]) -> None:
             ]
         )
     lines.append("END:VCALENDAR")
-    ICS_PATH.write_text("\n".join(lines) + "\n")
+    ICS_PATH.write_bytes(("\r\n".join(map(fold_line, lines)) + "\r\n").encode("utf-8"))
 
 
 def main() -> None:

@@ -5,1032 +5,1277 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:adelaide-desci-2025-11-04@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20251104T050000Z
-DTEND:20251104T050000Z
 SUMMARY:Decrypting DeSci (Decentralized Science) | Adelaide
-DESCRIPTION:Adelaide talk on decentralized science and adjacent research-tech themes. Source: https://www.eventbrite.com.au/e/decrypting-desci-decentralized-science-adelaide-tickets-1835684946089
+DESCRIPTION:Adelaide talk on decentralized science and adjacent research-te
+ ch themes. Source: https://www.eventbrite.com.au/e/decrypting-desci-decent
+ ralized-science-adelaide-tickets-1835684946089
 LOCATION:Adelaide\, SA
-URL:https://www.eventbrite.com.au/e/decrypting-desci-decentralized-science-adelaide-tickets-1835684946089
+URL:https://www.eventbrite.com.au/e/decrypting-desci-decentralized-science-
+ adelaide-tickets-1835684946089
 END:VEVENT
 BEGIN:VEVENT
 UID:adelaide-python-data-science-2025-12-12@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20251211T223000Z
-DTEND:20251211T223000Z
 SUMMARY:Python Essentials for Data Science: 1 Day Session in Adelaide
-DESCRIPTION:Adelaide training session covering Python essentials for data science. Source: https://www.eventbrite.com/e/python-essentials-for-data-science-1-day-session-in-adelaide-tickets-1975583543560
+DESCRIPTION:Adelaide training session covering Python essentials for data s
+ cience. Source: https://www.eventbrite.com/e/python-essentials-for-data-sc
+ ience-1-day-session-in-adelaide-tickets-1975583543560
 LOCATION:Regus-Adelaide\, Spaces Wayville\, Adelaide\, SA
-URL:https://www.eventbrite.com/e/python-essentials-for-data-science-1-day-session-in-adelaide-tickets-1975583543560
+URL:https://www.eventbrite.com/e/python-essentials-for-data-science-1-day-s
+ ession-in-adelaide-tickets-1975583543560
 END:VEVENT
 BEGIN:VEVENT
 UID:adelaide-bioinformatics-visualization-2026-01-10@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260109T223000Z
-DTEND:20260109T223000Z
-SUMMARY:Bioinformatics & Data Visualization: 1 Day Step-Up Course in Adelaide
-DESCRIPTION:Adelaide step-up course on bioinformatics and data visualization. Source: https://www.eventbrite.com/e/bioinformatics-data-visualization-1-day-step-up-course-in-adelaide-tickets-1976441810660
+SUMMARY:Bioinformatics & Data Visualization: 1 Day Step-Up Course in Adelai
+ de
+DESCRIPTION:Adelaide step-up course on bioinformatics and data visualizatio
+ n. Source: https://www.eventbrite.com/e/bioinformatics-data-visualization-
+ 1-day-step-up-course-in-adelaide-tickets-1976441810660
 LOCATION:Spaces Wayville\, Adelaide\, SA
-URL:https://www.eventbrite.com/e/bioinformatics-data-visualization-1-day-step-up-course-in-adelaide-tickets-1976441810660
+URL:https://www.eventbrite.com/e/bioinformatics-data-visualization-1-day-st
+ ep-up-course-in-adelaide-tickets-1976441810660
 END:VEVENT
 BEGIN:VEVENT
 UID:adelaide-data-science-healthcare-2026-03-06@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260305T223000Z
-DTEND:20260305T223000Z
 SUMMARY:Data Science for Healthcare Claims: 1 Day Training in Adelaide
-DESCRIPTION:Adelaide training session on healthcare claims analysis using data science methods. Source: https://www.eventbrite.com/e/data-science-for-healthcare-claims-1-day-training-in-adelaide-tickets-1977483828363
+DESCRIPTION:Adelaide training session on healthcare claims analysis using d
+ ata science methods. Source: https://www.eventbrite.com/e/data-science-for
+ -healthcare-claims-1-day-training-in-adelaide-tickets-1977483828363
 LOCATION:Regus-Adelaide\, Spaces Wayville\, Adelaide\, SA
-URL:https://www.eventbrite.com/e/data-science-for-healthcare-claims-1-day-training-in-adelaide-tickets-1977483828363
+URL:https://www.eventbrite.com/e/data-science-for-healthcare-claims-1-day-t
+ raining-in-adelaide-tickets-1977483828363
 END:VEVENT
 BEGIN:VEVENT
 UID:canberra-data-science-healthcare-2026-03-09@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260308T220000Z
-DTEND:20260308T220000Z
 SUMMARY:Data Science for Healthcare Claims: 1 Day Training in Canberra
-DESCRIPTION:Canberra training session on healthcare claims analysis using data science methods. Source: https://www.eventbrite.com/e/data-science-for-healthcare-claims-1-day-training-in-canberra-tickets-1977483831372
+DESCRIPTION:Canberra training session on healthcare claims analysis using d
+ ata science methods. Source: https://www.eventbrite.com/e/data-science-for
+ -healthcare-claims-1-day-training-in-canberra-tickets-1977483831372
 LOCATION:Regus - Canberra\, Gateway Business Center\, Canberra\, ACT
-URL:https://www.eventbrite.com/e/data-science-for-healthcare-claims-1-day-training-in-canberra-tickets-1977483831372
+URL:https://www.eventbrite.com/e/data-science-for-healthcare-claims-1-day-t
+ raining-in-canberra-tickets-1977483831372
 END:VEVENT
 BEGIN:VEVENT
 UID:adelaide-python-regression-2026-03-17@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260316T223000Z
-DTEND:20260316T223000Z
 SUMMARY:Python Regression Accelerator: 1 Day Workshop in Adelaide
-DESCRIPTION:Adelaide Python workshop focused on regression techniques for data analysis. Source: https://www.eventbrite.com/e/python-regression-accelerator-1-day-workshop-in-adelaide-tickets-1977359774314
+DESCRIPTION:Adelaide Python workshop focused on regression techniques for d
+ ata analysis. Source: https://www.eventbrite.com/e/python-regression-accel
+ erator-1-day-workshop-in-adelaide-tickets-1977359774314
 LOCATION:Regus-Adelaide\, Spaces Wayville\, Adelaide\, SA
-URL:https://www.eventbrite.com/e/python-regression-accelerator-1-day-workshop-in-adelaide-tickets-1977359774314
+URL:https://www.eventbrite.com/e/python-regression-accelerator-1-day-worksh
+ op-in-adelaide-tickets-1977359774314
 END:VEVENT
 BEGIN:VEVENT
 UID:canberra-r-data-science-2026-03-24@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260323T220000Z
-DTEND:20260323T220000Z
 SUMMARY:R Data Science Accelerator: 1 Day Workshop\, Canberra
-DESCRIPTION:Canberra R-focused data science accelerator workshop. Source: https://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-canberra-tickets-1977692436315
+DESCRIPTION:Canberra R-focused data science accelerator workshop. Source: h
+ ttps://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-canb
+ erra-tickets-1977692436315
 LOCATION:Regus - Canberra\, Gateway Business Center\, Canberra\, ACT
-URL:https://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-canberra-tickets-1977692436315
+URL:https://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-
+ canberra-tickets-1977692436315
 END:VEVENT
 BEGIN:VEVENT
 UID:adelaide-r-data-science-2026-03-28@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260327T223000Z
-DTEND:20260327T223000Z
 SUMMARY:R Data Science Accelerator: 1 Day Workshop\, Adelaide
-DESCRIPTION:Adelaide R-focused data science accelerator workshop. Source: https://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-adelaide-tickets-1977692435312
+DESCRIPTION:Adelaide R-focused data science accelerator workshop. Source: h
+ ttps://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-adel
+ aide-tickets-1977692435312
 LOCATION:Regus-Adelaide\, Spaces Wayville\, Adelaide\, SA
-URL:https://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-adelaide-tickets-1977692435312
+URL:https://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-
+ adelaide-tickets-1977692435312
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-tech-mixer-ai-data-2026-04-10@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260410T080000Z
-DTEND:20260410T080000Z
 SUMMARY:Sydney Tech Mixer and Social (Tech / AI / Data / IT)
-DESCRIPTION:Sydney mixer for tech\, AI\, data\, and IT professionals. Source: https://www.eventbrite.com/e/sydney-tech-mixer-and-social-tech-ai-data-it-tickets-1986013022412
+DESCRIPTION:Sydney mixer for tech\, AI\, data\, and IT professionals. Sourc
+ e: https://www.eventbrite.com/e/sydney-tech-mixer-and-social-tech-ai-data-
+ it-tickets-1986013022412
 LOCATION:Sydney Cidery\, Sydney\, NSW
-URL:https://www.eventbrite.com/e/sydney-tech-mixer-and-social-tech-ai-data-it-tickets-1986013022412
+URL:https://www.eventbrite.com/e/sydney-tech-mixer-and-social-tech-ai-data-
+ it-tickets-1986013022412
 END:VEVENT
 BEGIN:VEVENT
 UID:hobart-ethical-ai-governance-2026-04-17@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260416T230000Z
 DTEND:20260417T070000Z
-SUMMARY:Ethical AI & Technology Governance Basics – 1 Day Workshop in Hobart
-DESCRIPTION:Hobart workshop covering ethical AI and technology governance fundamentals. Source: https://www.eventbrite.com/e/ethical-ai-technology-governance-basics-1-day-workshop-in-hobart-tickets-1968495490001
+SUMMARY:Ethical AI & Technology Governance Basics – 1 Day Workshop in Hob
+ art
+DESCRIPTION:Hobart workshop covering ethical AI and technology governance f
+ undamentals. Source: https://www.eventbrite.com/e/ethical-ai-technology-go
+ vernance-basics-1-day-workshop-in-hobart-tickets-1968495490001
 LOCATION:Hobart venue by organizer contact\, Hobart\, TAS
-URL:https://www.eventbrite.com/e/ethical-ai-technology-governance-basics-1-day-workshop-in-hobart-tickets-1968495490001
+URL:https://www.eventbrite.com/e/ethical-ai-technology-governance-basics-1-
+ day-workshop-in-hobart-tickets-1968495490001
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-business-innovation-ai-2026-04-17@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260416T230000Z
-DTEND:20260416T230000Z
 SUMMARY:Business Innovation with AI: 1 Day Session in Melbourne
-DESCRIPTION:Melbourne workshop on business innovation using AI tools and practical workflows. Source: https://www.eventbrite.com/e/business-innovation-with-ai-1-day-session-in-melbourne-tickets-1979499169302
+DESCRIPTION:Melbourne workshop on business innovation using AI tools and pr
+ actical workflows. Source: https://www.eventbrite.com/e/business-innovatio
+ n-with-ai-1-day-session-in-melbourne-tickets-1979499169302
 LOCATION:Regus 120 Collins Street\, Melbourne\, VIC
-URL:https://www.eventbrite.com/e/business-innovation-with-ai-1-day-session-in-melbourne-tickets-1979499169302
+URL:https://www.eventbrite.com/e/business-innovation-with-ai-1-day-session-
+ in-melbourne-tickets-1979499169302
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-ai-tools-education-2026-04-17@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260416T230000Z
-DTEND:20260416T230000Z
 SUMMARY:AI Tools for Modern Education: 1 Day Training in Melbourne
-DESCRIPTION:Melbourne training session covering practical AI tools for modern education use cases. Source: https://www.eventbrite.com/e/ai-tools-for-modern-education-1-day-training-in-melbourne-tickets-1979507987678
+DESCRIPTION:Melbourne training session covering practical AI tools for mode
+ rn education use cases. Source: https://www.eventbrite.com/e/ai-tools-for-
+ modern-education-1-day-training-in-melbourne-tickets-1979507987678
 LOCATION:Regus 120 Collins Street\, Melbourne\, VIC
-URL:https://www.eventbrite.com/e/ai-tools-for-modern-education-1-day-training-in-melbourne-tickets-1979507987678
+URL:https://www.eventbrite.com/e/ai-tools-for-modern-education-1-day-traini
+ ng-in-melbourne-tickets-1979507987678
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-ai-copywriting-2026-04-17@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260416T230000Z
-DTEND:20260416T230000Z
 SUMMARY:High-Impact AI Copywriting: 1 Day Course in Brisbane
-DESCRIPTION:Brisbane course on AI-enabled copywriting and content production. Source: https://www.eventbrite.com/e/high-impact-ai-copywriting-1-day-course-in-brisbane-tickets-1978558730424
+DESCRIPTION:Brisbane course on AI-enabled copywriting and content productio
+ n. Source: https://www.eventbrite.com/e/high-impact-ai-copywriting-1-day-c
+ ourse-in-brisbane-tickets-1978558730424
 LOCATION:Regus-Brisbane – Spaces Jubilee Place\, Brisbane\, QLD
-URL:https://www.eventbrite.com/e/high-impact-ai-copywriting-1-day-course-in-brisbane-tickets-1978558730424
+URL:https://www.eventbrite.com/e/high-impact-ai-copywriting-1-day-course-in
+ -brisbane-tickets-1978558730424
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-bioinformatics-visualization-2026-04-17@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260416T230000Z
-DTEND:20260416T230000Z
 SUMMARY:Bioinformatics Data Visualization – 1 Day Workshop Melbourne
-DESCRIPTION:Melbourne workshop on bioinformatics and data visualization skills. Source: https://www.eventbrite.com/e/bioinformatics-data-visualization-1-day-workshop-melbourne-tickets-1986891774784
+DESCRIPTION:Melbourne workshop on bioinformatics and data visualization ski
+ lls. Source: https://www.eventbrite.com/e/bioinformatics-data-visualizatio
+ n-1-day-workshop-melbourne-tickets-1986891774784
 LOCATION:Regus 120 Collins Street\, Melbourne\, VIC
-URL:https://www.eventbrite.com/e/bioinformatics-data-visualization-1-day-workshop-melbourne-tickets-1986891774784
+URL:https://www.eventbrite.com/e/bioinformatics-data-visualization-1-day-wo
+ rkshop-melbourne-tickets-1986891774784
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-prompt-engineering-ai-results-2026-04-17@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260416T230000Z
-DTEND:20260416T230000Z
 SUMMARY:Prompt Engineering for Better AI Results: 1 Day Session in Sydney
-DESCRIPTION:Sydney training on prompt engineering techniques for stronger AI results. Source: https://www.eventbrite.com/e/prompt-engineering-for-better-ai-results-1-day-session-in-sydney-tickets-1979508224386
+DESCRIPTION:Sydney training on prompt engineering techniques for stronger A
+ I results. Source: https://www.eventbrite.com/e/prompt-engineering-for-bet
+ ter-ai-results-1-day-session-in-sydney-tickets-1979508224386
 LOCATION:Regus - Sydney\, Balmain\, Sydney\, NSW
-URL:https://www.eventbrite.com/e/prompt-engineering-for-better-ai-results-1-day-session-in-sydney-tickets-1979508224386
+URL:https://www.eventbrite.com/e/prompt-engineering-for-better-ai-results-1
+ -day-session-in-sydney-tickets-1979508224386
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-business-innovation-ai-2026-04-18@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260417T230000Z
-DTEND:20260417T230000Z
 SUMMARY:Business Innovation with AI: 1 Day Session in Brisbane
-DESCRIPTION:Brisbane workshop on business innovation using AI tools and practical workflows. Source: https://www.eventbrite.com/e/business-innovation-with-ai-1-day-session-in-brisbane-tickets-1979499191368
+DESCRIPTION:Brisbane workshop on business innovation using AI tools and pra
+ ctical workflows. Source: https://www.eventbrite.com/e/business-innovation
+ -with-ai-1-day-session-in-brisbane-tickets-1979499191368
 LOCATION:Regus-Brisbane – Spaces Jubilee Place\, Brisbane\, QLD
-URL:https://www.eventbrite.com/e/business-innovation-with-ai-1-day-session-in-brisbane-tickets-1979499191368
+URL:https://www.eventbrite.com/e/business-innovation-with-ai-1-day-session-
+ in-brisbane-tickets-1979499191368
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-prompt-to-profit-2026-04-19@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260419T030000Z
-DTEND:20260419T030000Z
-SUMMARY:Prompt to Profit — Learn Generative AI for Business and Innovation
-DESCRIPTION:Sydney workshop on using generative AI for business and innovation outcomes. Source: https://www.eventbrite.com/e/prompt-to-profit-learn-generative-ai-for-business-and-innovation-tickets-1845985455189
+SUMMARY:Prompt to Profit — Learn Generative AI for Business and Innovatio
+ n
+DESCRIPTION:Sydney workshop on using generative AI for business and innovat
+ ion outcomes. Source: https://www.eventbrite.com/e/prompt-to-profit-learn-
+ generative-ai-for-business-and-innovation-tickets-1845985455189
 LOCATION:Sydney\, NSW
-URL:https://www.eventbrite.com/e/prompt-to-profit-learn-generative-ai-for-business-and-innovation-tickets-1845985455189
+URL:https://www.eventbrite.com/e/prompt-to-profit-learn-generative-ai-for-b
+ usiness-and-innovation-tickets-1845985455189
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-prompt-to-profit-2026-04-19@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260419T030000Z
-DTEND:20260419T030000Z
-SUMMARY:Prompt to Profit — Learn Generative AI for Business and Innovation
-DESCRIPTION:Brisbane workshop on using generative AI for business and innovation outcomes. Source: https://www.eventbrite.com/e/prompt-to-profit-learn-generative-ai-for-business-and-innovation-tickets-1845996247469
+SUMMARY:Prompt to Profit — Learn Generative AI for Business and Innovatio
+ n
+DESCRIPTION:Brisbane workshop on using generative AI for business and innov
+ ation outcomes. Source: https://www.eventbrite.com/e/prompt-to-profit-lear
+ n-generative-ai-for-business-and-innovation-tickets-1845996247469
 LOCATION:Brisbane\, QLD
-URL:https://www.eventbrite.com/e/prompt-to-profit-learn-generative-ai-for-business-and-innovation-tickets-1845996247469
+URL:https://www.eventbrite.com/e/prompt-to-profit-learn-generative-ai-for-b
+ usiness-and-innovation-tickets-1845996247469
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-ai-copywriting-2026-04-21@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260420T230000Z
-DTEND:20260420T230000Z
 SUMMARY:High-Impact AI Copywriting: 1 Day Course in Melbourne
-DESCRIPTION:Melbourne course on AI-assisted copywriting and content workflow improvement. Source: https://www.eventbrite.com/e/high-impact-ai-copywriting-1-day-course-in-melbourne-tickets-1978558692310
+DESCRIPTION:Melbourne course on AI-assisted copywriting and content workflo
+ w improvement. Source: https://www.eventbrite.com/e/high-impact-ai-copywri
+ ting-1-day-course-in-melbourne-tickets-1978558692310
 LOCATION:Regus 120 Collins Street\, Melbourne\, VIC
-URL:https://www.eventbrite.com/e/high-impact-ai-copywriting-1-day-course-in-melbourne-tickets-1978558692310
+URL:https://www.eventbrite.com/e/high-impact-ai-copywriting-1-day-course-in
+ -melbourne-tickets-1978558692310
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-big-data-bootcamp-2026-04-21@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260420T230000Z
-DTEND:20260420T230000Z
 SUMMARY:Big Data Bootcamp: 2 Days Workshop in Sydney
-DESCRIPTION:Sydney bootcamp covering big data foundations and workflows. Source: https://www.eventbrite.com/e/big-data-bootcamp-2-days-workshop-in-sydney-tickets-1982493158404
+DESCRIPTION:Sydney bootcamp covering big data foundations and workflows. So
+ urce: https://www.eventbrite.com/e/big-data-bootcamp-2-days-workshop-in-sy
+ dney-tickets-1982493158404
 LOCATION:Regus Balmain\, Sydney\, NSW
-URL:https://www.eventbrite.com/e/big-data-bootcamp-2-days-workshop-in-sydney-tickets-1982493158404
+URL:https://www.eventbrite.com/e/big-data-bootcamp-2-days-workshop-in-sydne
+ y-tickets-1982493158404
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-ethical-ai-governance-2026-04-21@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260420T230000Z
-DTEND:20260420T230000Z
-SUMMARY:Ethical AI & Technology Governance Basics – 1 Day Workshop in Brisbane
-DESCRIPTION:Brisbane workshop on ethical AI and technology governance fundamentals. Source: https://www.eventbrite.com/e/ethical-ai-technology-governance-basics-1-day-workshop-in-brisbane-tickets-1968488473013
+SUMMARY:Ethical AI & Technology Governance Basics – 1 Day Workshop in Bri
+ sbane
+DESCRIPTION:Brisbane workshop on ethical AI and technology governance funda
+ mentals. Source: https://www.eventbrite.com/e/ethical-ai-technology-govern
+ ance-basics-1-day-workshop-in-brisbane-tickets-1968488473013
 LOCATION:Regus-Brisbane – Spaces Jubilee Place\, Brisbane\, QLD
-URL:https://www.eventbrite.com/e/ethical-ai-technology-governance-basics-1-day-workshop-in-brisbane-tickets-1968488473013
+URL:https://www.eventbrite.com/e/ethical-ai-technology-governance-basics-1-
+ day-workshop-in-brisbane-tickets-1968488473013
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-empowering-hr-ai-2026-04-21@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260421T050000Z
-DTEND:20260421T050000Z
 SUMMARY:Empowering Modern HR Teams with AI | Melbourne
-DESCRIPTION:Melbourne event on applying AI to modern HR workflows and operations. Source: https://www.eventbrite.com.au/e/empowering-modern-hr-teams-with-ai-melbourne-tickets-1979502855327
+DESCRIPTION:Melbourne event on applying AI to modern HR workflows and opera
+ tions. Source: https://www.eventbrite.com.au/e/empowering-modern-hr-teams-
+ with-ai-melbourne-tickets-1979502855327
 LOCATION:Melbourne\, VIC
-URL:https://www.eventbrite.com.au/e/empowering-modern-hr-teams-with-ai-melbourne-tickets-1979502855327
+URL:https://www.eventbrite.com.au/e/empowering-modern-hr-teams-with-ai-melb
+ ourne-tickets-1979502855327
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-empowering-hr-ai-2026-04-21@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260421T050000Z
-DTEND:20260421T050000Z
 SUMMARY:Empowering Modern HR Teams with AI | Sydney
-DESCRIPTION:Sydney event on AI applications for modern HR teams and operations. Source: https://www.eventbrite.com.au/e/empowering-modern-hr-teams-with-ai-sydney-tickets-1979458003173
+DESCRIPTION:Sydney event on AI applications for modern HR teams and operati
+ ons. Source: https://www.eventbrite.com.au/e/empowering-modern-hr-teams-wi
+ th-ai-sydney-tickets-1979458003173
 LOCATION:Sydney\, NSW
-URL:https://www.eventbrite.com.au/e/empowering-modern-hr-teams-with-ai-sydney-tickets-1979458003173
+URL:https://www.eventbrite.com.au/e/empowering-modern-hr-teams-with-ai-sydn
+ ey-tickets-1979458003173
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-empowering-hr-ai-2026-04-21@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260421T050000Z
-DTEND:20260421T050000Z
 SUMMARY:Empowering Modern HR Teams with AI | Brisbane
-DESCRIPTION:Brisbane event on AI applications for modern HR teams and operations. Source: https://www.eventbrite.com.au/e/empowering-modern-hr-teams-with-ai-brisbane-tickets-1979503342785
+DESCRIPTION:Brisbane event on AI applications for modern HR teams and opera
+ tions. Source: https://www.eventbrite.com.au/e/empowering-modern-hr-teams-
+ with-ai-brisbane-tickets-1979503342785
 LOCATION:Brisbane\, QLD
-URL:https://www.eventbrite.com.au/e/empowering-modern-hr-teams-with-ai-brisbane-tickets-1979503342785
+URL:https://www.eventbrite.com.au/e/empowering-modern-hr-teams-with-ai-bris
+ bane-tickets-1979503342785
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-ai-after-hours-2026-04-21@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260421T070000Z
-DTEND:20260421T070000Z
 SUMMARY:AI: After Hours
-DESCRIPTION:Sydney after-hours event focused on AI discussion and networking. Source: https://www.eventbrite.com.au/e/ai-after-hours-tickets-1978509429965
+DESCRIPTION:Sydney after-hours event focused on AI discussion and networkin
+ g. Source: https://www.eventbrite.com.au/e/ai-after-hours-tickets-19785094
+ 29965
 LOCATION:Michael Crouch Innovation Centre\, Sydney\, NSW
 URL:https://www.eventbrite.com.au/e/ai-after-hours-tickets-1978509429965
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-machine-learning-ai-meetup-2026-04-21@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260421T080000Z
 DTEND:20260421T100000Z
-SUMMARY:Integrating Bayesian stats with machine learning for time-since-event prediction
-DESCRIPTION:Melbourne meetup on Bayesian statistics and machine learning for time-since-event prediction. Source: https://www.meetup.com/machine-learning-ai-meetup/events/313388763/
+SUMMARY:Integrating Bayesian stats with machine learning for time-since-eve
+ nt prediction
+DESCRIPTION:Melbourne meetup on Bayesian statistics and machine learning fo
+ r time-since-event prediction. Source: https://www.meetup.com/machine-lear
+ ning-ai-meetup/events/313388763/
 LOCATION:Melbourne meetup venue\, Melbourne\, VIC
 URL:https://www.meetup.com/machine-learning-ai-meetup/events/313388763/
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-being-agile-agentic-systems-2026-04-21@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260421T080000Z
 DTEND:20260421T100000Z
-SUMMARY:Engineering AI Agentic Systems: Decisions\, Tradeoffs\, and Production Reality
-DESCRIPTION:Melbourne talk focused on engineering tradeoffs and production reality for AI agentic systems. Source: https://www.meetup.com/being-agile-melbourne/events/313905933/
+SUMMARY:Engineering AI Agentic Systems: Decisions\, Tradeoffs\, and Product
+ ion Reality
+DESCRIPTION:Melbourne talk focused on engineering tradeoffs and production
+  reality for AI agentic systems. Source: https://www.meetup.com/being-agil
+ e-melbourne/events/313905933/
 LOCATION:Melbourne meetup venue\, Melbourne\, VIC
 URL:https://www.meetup.com/being-agile-melbourne/events/313905933/
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-ai-masterclass-business-2026-04-22@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260421T230000Z
-DTEND:20260421T230000Z
 SUMMARY:AI Masterclass for Brisbane Business
-DESCRIPTION:Brisbane business-focused AI masterclass for practical adoption. Source: https://www.eventbrite.com.au/e/ai-masterclass-for-brisbane-business-tickets-1982739485174
+DESCRIPTION:Brisbane business-focused AI masterclass for practical adoption
+ . Source: https://www.eventbrite.com.au/e/ai-masterclass-for-brisbane-busi
+ ness-tickets-1982739485174
 LOCATION:Morningside Australian Football Club\, Brisbane\, QLD
-URL:https://www.eventbrite.com.au/e/ai-masterclass-for-brisbane-business-tickets-1982739485174
+URL:https://www.eventbrite.com.au/e/ai-masterclass-for-brisbane-business-ti
+ ckets-1982739485174
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-prompt-engineer-healthcare-2026-04-22@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260421T230000Z
-DTEND:20260421T230000Z
 SUMMARY:Prompt Engineer for Healthcare & Medical AI: 1 Day Session\, Sydney
-DESCRIPTION:Sydney session on prompt engineering for healthcare and medical AI workflows. Source: https://www.eventbrite.com/e/prompt-engineer-for-healthcare-medical-ai-1-day-session-sydney-tickets-1977364173472
+DESCRIPTION:Sydney session on prompt engineering for healthcare and medical
+  AI workflows. Source: https://www.eventbrite.com/e/prompt-engineer-for-he
+ althcare-medical-ai-1-day-session-sydney-tickets-1977364173472
 LOCATION:Regus - Sydney\, Balmain\, Sydney\, NSW
-URL:https://www.eventbrite.com/e/prompt-engineer-for-healthcare-medical-ai-1-day-session-sydney-tickets-1977364173472
+URL:https://www.eventbrite.com/e/prompt-engineer-for-healthcare-medical-ai-
+ 1-day-session-sydney-tickets-1977364173472
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-intro-ai-digital-marketing-2026-04-22@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260421T230000Z
-DTEND:20260421T230000Z
-SUMMARY:Intro to AI in Digital Marketing & Leadership – 1 Day Workshop in Brisbane
-DESCRIPTION:Brisbane workshop on AI in digital marketing and leadership decision-making. Source: https://www.eventbrite.com/e/intro-to-ai-in-digital-marketing-leadership-1-day-workshop-in-brisbane-tickets-1975981337372
+SUMMARY:Intro to AI in Digital Marketing & Leadership – 1 Day Workshop in
+  Brisbane
+DESCRIPTION:Brisbane workshop on AI in digital marketing and leadership dec
+ ision-making. Source: https://www.eventbrite.com/e/intro-to-ai-in-digital-
+ marketing-leadership-1-day-workshop-in-brisbane-tickets-1975981337372
 LOCATION:Regus-Brisbane – Spaces Jubilee Place\, Brisbane\, QLD
-URL:https://www.eventbrite.com/e/intro-to-ai-in-digital-marketing-leadership-1-day-workshop-in-brisbane-tickets-1975981337372
+URL:https://www.eventbrite.com/e/intro-to-ai-in-digital-marketing-leadershi
+ p-1-day-workshop-in-brisbane-tickets-1975981337372
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-ai-editing-proofreading-2026-04-23@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260422T230000Z
-DTEND:20260422T230000Z
 SUMMARY:AI-Powered Editing & Proofreading Mastery: 1 Day Course in Sydney
-DESCRIPTION:Sydney course on AI-supported editing and proofreading workflows. Source: https://www.eventbrite.com/e/ai-powered-editing-proofreading-mastery-1-day-course-in-sydney-tickets-1980070922431
+DESCRIPTION:Sydney course on AI-supported editing and proofreading workflow
+ s. Source: https://www.eventbrite.com/e/ai-powered-editing-proofreading-ma
+ stery-1-day-course-in-sydney-tickets-1980070922431
 LOCATION:Regus - Sydney\, Balmain\, Sydney\, NSW
-URL:https://www.eventbrite.com/e/ai-powered-editing-proofreading-mastery-1-day-course-in-sydney-tickets-1980070922431
+URL:https://www.eventbrite.com/e/ai-powered-editing-proofreading-mastery-1-
+ day-course-in-sydney-tickets-1980070922431
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-prompt-engineer-healthcare-2026-04-23@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260422T230000Z
-DTEND:20260422T230000Z
-SUMMARY:Prompt Engineer for Healthcare & Medical AI: 1 Day Session\, Melbourne
-DESCRIPTION:Melbourne session on prompt engineering for healthcare and medical AI workflows. Source: https://www.eventbrite.com/e/prompt-engineer-for-healthcare-medical-ai-1-day-session-melbourne-tickets-1977364244685
+SUMMARY:Prompt Engineer for Healthcare & Medical AI: 1 Day Session\, Melbou
+ rne
+DESCRIPTION:Melbourne session on prompt engineering for healthcare and medi
+ cal AI workflows. Source: https://www.eventbrite.com/e/prompt-engineer-for
+ -healthcare-medical-ai-1-day-session-melbourne-tickets-1977364244685
 LOCATION:Regus 120 Collins Street\, Melbourne\, VIC
-URL:https://www.eventbrite.com/e/prompt-engineer-for-healthcare-medical-ai-1-day-session-melbourne-tickets-1977364244685
+URL:https://www.eventbrite.com/e/prompt-engineer-for-healthcare-medical-ai-
+ 1-day-session-melbourne-tickets-1977364244685
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-human-plus-ai-content-2026-04-23@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260423T000000Z
-DTEND:20260423T000000Z
 SUMMARY:Human + AI: Creating Content that Converts Workshop
-DESCRIPTION:Sunshine workshop on combining human strategy and AI assistance for content that converts. Source: https://www.eventbrite.com.au/e/human-ai-creating-content-that-converts-workshop-tickets-1976528370563
+DESCRIPTION:Sunshine workshop on combining human strategy and AI assistance
+  for content that converts. Source: https://www.eventbrite.com.au/e/human-
+ ai-creating-content-that-converts-workshop-tickets-1976528370563
 LOCATION:iHarvest Coworking Sunshine\, Melbourne\, VIC
-URL:https://www.eventbrite.com.au/e/human-ai-creating-content-that-converts-workshop-tickets-1976528370563
+URL:https://www.eventbrite.com.au/e/human-ai-creating-content-that-converts
+ -workshop-tickets-1976528370563
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-ai-professional-networking-2026-04-23@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260423T070000Z
 DTEND:20260423T083000Z
 SUMMARY:#AI #Data and #TechProfessionalNetworking
-DESCRIPTION:Melbourne-linked networking event for AI\, data\, and technology professionals with broader Australia community participation. Source: https://www.meetup.com/ac-mel/events/313136129/
+DESCRIPTION:Melbourne-linked networking event for AI\, data\, and technolog
+ y professionals with broader Australia community participation. Source: ht
+ tps://www.meetup.com/ac-mel/events/313136129/
 LOCATION:Melbourne / online community\, Melbourne\, VIC
 URL:https://www.meetup.com/ac-mel/events/313136129/
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-python-meetup-2026-04-23@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260423T073000Z
 DTEND:20260423T093000Z
 SUMMARY:Melbourne Python Meetup – April 2026
-DESCRIPTION:Community Python meetup in Melbourne that is highly relevant to AI\, ML\, and data practitioners. Source: https://www.meetup.com/melbourne-python-user-group/events/314035642/
+DESCRIPTION:Community Python meetup in Melbourne that is highly relevant to
+  AI\, ML\, and data practitioners. Source: https://www.meetup.com/melbourn
+ e-python-user-group/events/314035642/
 LOCATION:Melbourne Python venue\, Melbourne\, VIC
 URL:https://www.meetup.com/melbourne-python-user-group/events/314035642/
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-open-lakehouse-2026-04-23@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260423T080000Z
 DTEND:20260423T100000Z
 SUMMARY:Journey to an Open LakeHouse!
-DESCRIPTION:Data engineering event in Melbourne covering open lakehouse topics relevant to modern AI and analytics stacks. Source: https://www.meetup.com/data-engineering-melbourne/events/314159446/
+DESCRIPTION:Data engineering event in Melbourne covering open lakehouse top
+ ics relevant to modern AI and analytics stacks. Source: https://www.meetup
+ .com/data-engineering-melbourne/events/314159446/
 LOCATION:Data Engineering Melbourne venue\, Melbourne\, VIC
 URL:https://www.meetup.com/data-engineering-melbourne/events/314159446/
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-ai-tools-education-2026-04-24@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260423T230000Z
-DTEND:20260423T230000Z
 SUMMARY:AI Tools for Modern Education: 1 Day Training in Sydney
-DESCRIPTION:Sydney training session on AI tools for education and teaching workflows. Source: https://www.eventbrite.com/e/ai-tools-for-modern-education-1-day-training-in-sydney-tickets-1979507975642
+DESCRIPTION:Sydney training session on AI tools for education and teaching
+  workflows. Source: https://www.eventbrite.com/e/ai-tools-for-modern-educa
+ tion-1-day-training-in-sydney-tickets-1979507975642
 LOCATION:Regus - Sydney\, Balmain\, Sydney\, NSW
-URL:https://www.eventbrite.com/e/ai-tools-for-modern-education-1-day-training-in-sydney-tickets-1979507975642
+URL:https://www.eventbrite.com/e/ai-tools-for-modern-education-1-day-traini
+ ng-in-sydney-tickets-1979507975642
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-prompt-engineer-healthcare-2026-04-24@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260423T230000Z
-DTEND:20260423T230000Z
-SUMMARY:Prompt Engineer for Healthcare & Medical AI: 1 Day Session\, Brisbane
-DESCRIPTION:Brisbane session on prompt engineering for healthcare and medical AI workflows. Source: https://www.eventbrite.com/e/prompt-engineer-for-healthcare-medical-ai-1-day-session-brisbane-tickets-1977364305868
+SUMMARY:Prompt Engineer for Healthcare & Medical AI: 1 Day Session\, Brisba
+ ne
+DESCRIPTION:Brisbane session on prompt engineering for healthcare and medic
+ al AI workflows. Source: https://www.eventbrite.com/e/prompt-engineer-for-
+ healthcare-medical-ai-1-day-session-brisbane-tickets-1977364305868
 LOCATION:Regus-Brisbane – Spaces Jubilee Place\, Brisbane\, QLD
-URL:https://www.eventbrite.com/e/prompt-engineer-for-healthcare-medical-ai-1-day-session-brisbane-tickets-1977364305868
+URL:https://www.eventbrite.com/e/prompt-engineer-for-healthcare-medical-ai-
+ 1-day-session-brisbane-tickets-1977364305868
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-essential-human-skills-ai-2026-04-24@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260423T230000Z
-DTEND:20260423T230000Z
-SUMMARY:Essential Human Skills for AI & Remote Work: 1 Day Training in Brisbane
-DESCRIPTION:Brisbane training event on the human skills needed alongside AI and remote work. Source: https://www.eventbrite.com/e/essential-human-skills-for-ai-remote-work-1-day-training-in-brisbane-tickets-1979843384860
+SUMMARY:Essential Human Skills for AI & Remote Work: 1 Day Training in Bris
+ bane
+DESCRIPTION:Brisbane training event on the human skills needed alongside AI
+  and remote work. Source: https://www.eventbrite.com/e/essential-human-ski
+ lls-for-ai-remote-work-1-day-training-in-brisbane-tickets-1979843384860
 LOCATION:Regus-Brisbane – Spaces Jubilee Place\, Brisbane\, QLD
-URL:https://www.eventbrite.com/e/essential-human-skills-for-ai-remote-work-1-day-training-in-brisbane-tickets-1979843384860
+URL:https://www.eventbrite.com/e/essential-human-skills-for-ai-remote-work-
+ 1-day-training-in-brisbane-tickets-1979843384860
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-healthcare-data-security-2026-04-24@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260423T230000Z
-DTEND:20260423T230000Z
 SUMMARY:Healthcare Data Security – 1 Day Workshop Melbourne
-DESCRIPTION:Melbourne workshop on healthcare data security and adjacent data governance practice. Source: https://www.eventbrite.com/e/healthcare-data-security-1-day-workshop-melbourne-tickets-1983752244364
+DESCRIPTION:Melbourne workshop on healthcare data security and adjacent dat
+ a governance practice. Source: https://www.eventbrite.com/e/healthcare-dat
+ a-security-1-day-workshop-melbourne-tickets-1983752244364
 LOCATION:Regus 120 Collins Street\, Melbourne\, VIC
-URL:https://www.eventbrite.com/e/healthcare-data-security-1-day-workshop-melbourne-tickets-1983752244364
+URL:https://www.eventbrite.com/e/healthcare-data-security-1-day-workshop-me
+ lbourne-tickets-1983752244364
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-ai-everyday-business-2026-04-24@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260424T010000Z
-DTEND:20260424T010000Z
 SUMMARY:AI for Everyday Business - Free Workshop
-DESCRIPTION:Spring Hill workshop on practical AI applications for everyday business operations. Source: https://www.eventbrite.com/e/ai-for-everyday-business-free-workshop-tickets-1987112255247
+DESCRIPTION:Spring Hill workshop on practical AI applications for everyday
+  business operations. Source: https://www.eventbrite.com/e/ai-for-everyday
+ -business-free-workshop-tickets-1987112255247
 LOCATION:88 Leichhardt St\, Brisbane\, QLD
-URL:https://www.eventbrite.com/e/ai-for-everyday-business-free-workshop-tickets-1987112255247
+URL:https://www.eventbrite.com/e/ai-for-everyday-business-free-workshop-tic
+ kets-1987112255247
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-high-tech-high-touch-2026-04-24@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260424T030000Z
 DTEND:20260424T050000Z
-SUMMARY:PANEL: High Tech vs. High Touch: Can AI Co-exist with Person-Centred Care?
-DESCRIPTION:Melbourne panel on AI and person-centred care\, relevant to applied AI in healthcare. Source: https://www.eventbrite.com.au/e/panel-high-tech-vs-high-touch-can-ai-co-exist-with-person-centred-care-registration-1984753503156
+SUMMARY:PANEL: High Tech vs. High Touch: Can AI Co-exist with Person-Centre
+ d Care?
+DESCRIPTION:Melbourne panel on AI and person-centred care\, relevant to app
+ lied AI in healthcare. Source: https://www.eventbrite.com.au/e/panel-high-
+ tech-vs-high-touch-can-ai-co-exist-with-person-centred-care-registration-1
+ 984753503156
 LOCATION:Melbourne event venue\, Melbourne\, VIC
-URL:https://www.eventbrite.com.au/e/panel-high-tech-vs-high-touch-can-ai-co-exist-with-person-centred-care-registration-1984753503156
-END:VEVENT
-BEGIN:VEVENT
-UID:adelaide-data-science-analytics-meetup-2026-04-24@ai-events-australia
-DTSTAMP:20260418T013105Z
-DTSTART:20260424T080000Z
-DTEND:20260424T080000Z
-SUMMARY:Data Science & Analytics meetup and chat Adelaide Friday
-DESCRIPTION:Adelaide community meetup and chat focused on data science and analytics. Source: https://www.eventbrite.com.au/e/data-science-analytics-meetup-and-chat-adelaide-friday-tickets-950989554357
-LOCATION:Union Hotel\, Adelaide\, SA
-URL:https://www.eventbrite.com.au/e/data-science-analytics-meetup-and-chat-adelaide-friday-tickets-950989554357
+URL:https://www.eventbrite.com.au/e/panel-high-tech-vs-high-touch-can-ai-co
+ -exist-with-person-centred-care-registration-1984753503156
 END:VEVENT
 BEGIN:VEVENT
 UID:hobart-tech-mixer-ai-data-2026-04-24@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260424T073000Z
-DTEND:20260424T073000Z
 SUMMARY:Hobart Tech Mixer and Social (Tech / AI / Data / IT)
-DESCRIPTION:Hobart networking mixer for tech\, AI\, data\, and IT professionals. Source: https://www.eventbrite.com/e/hobart-tech-mixer-and-social-tech-ai-data-it-tickets-1987414494252
+DESCRIPTION:Hobart networking mixer for tech\, AI\, data\, and IT professio
+ nals. Source: https://www.eventbrite.com/e/hobart-tech-mixer-and-social-te
+ ch-ai-data-it-tickets-1987414494252
 LOCATION:Botanica Bar Salamanca\, Hobart\, TAS
-URL:https://www.eventbrite.com/e/hobart-tech-mixer-and-social-tech-ai-data-it-tickets-1987414494252
+URL:https://www.eventbrite.com/e/hobart-tech-mixer-and-social-tech-ai-data-
+ it-tickets-1987414494252
+END:VEVENT
+BEGIN:VEVENT
+UID:adelaide-data-science-analytics-meetup-2026-04-24@ai-events-australia
+DTSTAMP:20261212T101155Z
+DTSTART:20260424T080000Z
+SUMMARY:Data Science & Analytics meetup and chat Adelaide Friday
+DESCRIPTION:Adelaide community meetup and chat focused on data science and
+  analytics. Source: https://www.eventbrite.com.au/e/data-science-analytics
+ -meetup-and-chat-adelaide-friday-tickets-950989554357
+LOCATION:Union Hotel\, Adelaide\, SA
+URL:https://www.eventbrite.com.au/e/data-science-analytics-meetup-and-chat-
+ adelaide-friday-tickets-950989554357
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-intro-python-2026-04-26@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260425T230000Z
-DTEND:20260425T230000Z
 SUMMARY:Intro to Python Programming: 1 Day Workshop in Brisbane
-DESCRIPTION:Brisbane introduction to Python workshop relevant for AI and data newcomers. Source: https://www.eventbrite.com/e/intro-to-python-programming-1-day-workshop-in-brisbane-tickets-1975577718136
+DESCRIPTION:Brisbane introduction to Python workshop relevant for AI and da
+ ta newcomers. Source: https://www.eventbrite.com/e/intro-to-python-program
+ ming-1-day-workshop-in-brisbane-tickets-1975577718136
 LOCATION:Regus-Brisbane – Spaces Jubilee Place\, Brisbane\, QLD
-URL:https://www.eventbrite.com/e/intro-to-python-programming-1-day-workshop-in-brisbane-tickets-1975577718136
+URL:https://www.eventbrite.com/e/intro-to-python-programming-1-day-workshop
+ -in-brisbane-tickets-1975577718136
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-april-ai-showcase-2026-04-26@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260426T030000Z
-DTEND:20260426T030000Z
 SUMMARY:April AI Showcase
-DESCRIPTION:Camberwell AI showcase event featuring community discussion and demonstrations. Source: https://www.eventbrite.com.au/e/april-ai-showcase-tickets-1986144786522
+DESCRIPTION:Camberwell AI showcase event featuring community discussion and
+  demonstrations. Source: https://www.eventbrite.com.au/e/april-ai-showcase
+ -tickets-1986144786522
 LOCATION:Camberwell Community Centre\, Melbourne\, VIC
 URL:https://www.eventbrite.com.au/e/april-ai-showcase-tickets-1986144786522
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-intro-ai-digital-marketing-2026-04-27@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260426T230000Z
-DTEND:20260426T230000Z
-SUMMARY:Intro to AI in Digital Marketing & Leadership – 1 Day Workshop in Sydney
-DESCRIPTION:Sydney workshop on AI in digital marketing and leadership decision-making. Source: https://www.eventbrite.com/e/intro-to-ai-in-digital-marketing-leadership-1-day-workshop-in-sydney-tickets-1975980999361
+SUMMARY:Intro to AI in Digital Marketing & Leadership – 1 Day Workshop in
+  Sydney
+DESCRIPTION:Sydney workshop on AI in digital marketing and leadership decis
+ ion-making. Source: https://www.eventbrite.com/e/intro-to-ai-in-digital-ma
+ rketing-leadership-1-day-workshop-in-sydney-tickets-1975980999361
 LOCATION:Regus - Sydney\, Balmain\, Sydney\, NSW
-URL:https://www.eventbrite.com/e/intro-to-ai-in-digital-marketing-leadership-1-day-workshop-in-sydney-tickets-1975980999361
+URL:https://www.eventbrite.com/e/intro-to-ai-in-digital-marketing-leadershi
+ p-1-day-workshop-in-sydney-tickets-1975980999361
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-essential-human-skills-ai-2026-04-28@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260427T230000Z
-DTEND:20260427T230000Z
-SUMMARY:Essential Human Skills for AI & Remote Work: 1 Day Training in Melbourne
-DESCRIPTION:Melbourne training event on the human skills needed alongside AI and remote work. Source: https://www.eventbrite.com/e/essential-human-skills-for-ai-remote-work-1-day-training-in-melbourne-tickets-1979843323677
+SUMMARY:Essential Human Skills for AI & Remote Work: 1 Day Training in Melb
+ ourne
+DESCRIPTION:Melbourne training event on the human skills needed alongside A
+ I and remote work. Source: https://www.eventbrite.com/e/essential-human-sk
+ ills-for-ai-remote-work-1-day-training-in-melbourne-tickets-1979843323677
 LOCATION:Regus 120 Collins Street\, Melbourne\, VIC
-URL:https://www.eventbrite.com/e/essential-human-skills-for-ai-remote-work-1-day-training-in-melbourne-tickets-1979843323677
+URL:https://www.eventbrite.com/e/essential-human-skills-for-ai-remote-work-
+ 1-day-training-in-melbourne-tickets-1979843323677
 END:VEVENT
 BEGIN:VEVENT
 UID:canberra-data-science-healthcare-2026-04-28@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260427T230000Z
-DTEND:20260427T230000Z
 SUMMARY:Data Science for Healthcare Claims: 1 Day Training in Canberra
-DESCRIPTION:Additional Canberra date for healthcare claims data science training. Source: https://www.eventbrite.com/e/data-science-for-healthcare-claims-1-day-training-in-canberra-tickets-1977484290746
+DESCRIPTION:Additional Canberra date for healthcare claims data science tra
+ ining. Source: https://www.eventbrite.com/e/data-science-for-healthcare-cl
+ aims-1-day-training-in-canberra-tickets-1977484290746
 LOCATION:Regus - Canberra\, Gateway Business Center\, Canberra\, ACT
-URL:https://www.eventbrite.com/e/data-science-for-healthcare-claims-1-day-training-in-canberra-tickets-1977484290746
+URL:https://www.eventbrite.com/e/data-science-for-healthcare-claims-1-day-t
+ raining-in-canberra-tickets-1977484290746
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-ai-in-business-2026-04-28@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260428T000000Z
 DTEND:20260428T020000Z
 SUMMARY:AI in Business
-DESCRIPTION:Sydney business event focused on practical AI applications in business settings. Source: https://www.eventbrite.com.au/e/ai-in-business-tickets-1983233670295
+DESCRIPTION:Sydney business event focused on practical AI applications in b
+ usiness settings. Source: https://www.eventbrite.com.au/e/ai-in-business-t
+ ickets-1983233670295
 LOCATION:Club Five Dock RSL\, Sydney\, NSW
 URL:https://www.eventbrite.com.au/e/ai-in-business-tickets-1983233670295
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-ai-implementation-business-2026-04-28@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260428T050000Z
-DTEND:20260428T050000Z
 SUMMARY:AI Implementation in Business | Melbourne
-DESCRIPTION:Melbourne event on practical AI implementation in business settings. Source: https://www.eventbrite.com.au/e/ai-implementation-in-business-melbourne-tickets-1027635404157
+DESCRIPTION:Melbourne event on practical AI implementation in business sett
+ ings. Source: https://www.eventbrite.com.au/e/ai-implementation-in-busines
+ s-melbourne-tickets-1027635404157
 LOCATION:Melbourne\, VIC
-URL:https://www.eventbrite.com.au/e/ai-implementation-in-business-melbourne-tickets-1027635404157
+URL:https://www.eventbrite.com.au/e/ai-implementation-in-business-melbourne
+ -tickets-1027635404157
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-ai-implementation-business-2026-04-28@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260428T050000Z
-DTEND:20260428T050000Z
 SUMMARY:AI Implementation in Business | Sydney
-DESCRIPTION:Sydney event on practical AI implementation in business settings. Source: https://www.eventbrite.com.au/e/ai-implementation-in-business-sydney-tickets-1246826283979
+DESCRIPTION:Sydney event on practical AI implementation in business setting
+ s. Source: https://www.eventbrite.com.au/e/ai-implementation-in-business-s
+ ydney-tickets-1246826283979
 LOCATION:Sydney\, NSW
-URL:https://www.eventbrite.com.au/e/ai-implementation-in-business-sydney-tickets-1246826283979
+URL:https://www.eventbrite.com.au/e/ai-implementation-in-business-sydney-ti
+ ckets-1246826283979
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-ai-implementation-business-2026-04-28@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260428T050000Z
-DTEND:20260428T050000Z
 SUMMARY:AI Implementation in Business | Brisbane
-DESCRIPTION:Brisbane event on practical AI implementation in business settings. Source: https://www.eventbrite.com.au/e/ai-implementation-in-business-brisbane-tickets-1027636888597
+DESCRIPTION:Brisbane event on practical AI implementation in business setti
+ ngs. Source: https://www.eventbrite.com.au/e/ai-implementation-in-business
+ -brisbane-tickets-1027636888597
 LOCATION:Brisbane\, QLD
-URL:https://www.eventbrite.com.au/e/ai-implementation-in-business-brisbane-tickets-1027636888597
+URL:https://www.eventbrite.com.au/e/ai-implementation-in-business-brisbane-
+ tickets-1027636888597
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-ai-copywriting-2026-04-29@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260428T230000Z
-DTEND:20260428T230000Z
 SUMMARY:High-Impact AI Copywriting: 1 Day Course in Sydney
-DESCRIPTION:Sydney training course on AI-enabled copywriting and content production. Source: https://www.eventbrite.com/e/high-impact-ai-copywriting-1-day-course-in-sydney-tickets-1978558661217
+DESCRIPTION:Sydney training course on AI-enabled copywriting and content pr
+ oduction. Source: https://www.eventbrite.com/e/high-impact-ai-copywriting-
+ 1-day-course-in-sydney-tickets-1978558661217
 LOCATION:Regus - Sydney\, Balmain\, Sydney\, NSW
-URL:https://www.eventbrite.com/e/high-impact-ai-copywriting-1-day-course-in-sydney-tickets-1978558661217
+URL:https://www.eventbrite.com/e/high-impact-ai-copywriting-1-day-course-in
+ -sydney-tickets-1978558661217
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-intro-ai-digital-marketing-2026-04-30@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260429T230000Z
-DTEND:20260429T230000Z
-SUMMARY:Intro to AI in Digital Marketing & Leadership – 1 Day Workshop in Melbourne
-DESCRIPTION:Melbourne workshop on AI in digital marketing and leadership decision-making. Source: https://www.eventbrite.com/e/intro-to-ai-in-digital-marketing-leadership-1-day-workshop-in-melbourne-tickets-1975981160844
+SUMMARY:Intro to AI in Digital Marketing & Leadership – 1 Day Workshop in
+  Melbourne
+DESCRIPTION:Melbourne workshop on AI in digital marketing and leadership de
+ cision-making. Source: https://www.eventbrite.com/e/intro-to-ai-in-digital
+ -marketing-leadership-1-day-workshop-in-melbourne-tickets-1975981160844
 LOCATION:Regus 120 Collins Street\, Melbourne\, VIC
-URL:https://www.eventbrite.com/e/intro-to-ai-in-digital-marketing-leadership-1-day-workshop-in-melbourne-tickets-1975981160844
+URL:https://www.eventbrite.com/e/intro-to-ai-in-digital-marketing-leadershi
+ p-1-day-workshop-in-melbourne-tickets-1975981160844
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-mongodb-user-group-2026-04-30@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260430T070000Z
 DTEND:20260430T090000Z
 SUMMARY:Melbourne MongoDB User Group #1 2026
-DESCRIPTION:Melbourne database community event with relevance to data systems used in AI and analytics platforms. Source: https://www.meetup.com/mongodb-usergroup-melbourne/events/313755220/
+DESCRIPTION:Melbourne database community event with relevance to data syste
+ ms used in AI and analytics platforms. Source: https://www.meetup.com/mong
+ odb-usergroup-melbourne/events/313755220/
 LOCATION:Melbourne MongoDB venue\, Melbourne\, VIC
 URL:https://www.meetup.com/mongodb-usergroup-melbourne/events/313755220/
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-ai-skills-healthcare-2026-05-01@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260430T230000Z
-DTEND:20260430T230000Z
-SUMMARY:AI Skills for Healthcare: 1 Day Beginner to Intermediate Course\, Sydney
-DESCRIPTION:Sydney beginner-to-intermediate healthcare AI training course. Source: https://www.eventbrite.com/e/ai-skills-for-healthcare-1-day-beginner-to-intermediate-course-sydney-tickets-1977358628888
+SUMMARY:AI Skills for Healthcare: 1 Day Beginner to Intermediate Course\, S
+ ydney
+DESCRIPTION:Sydney beginner-to-intermediate healthcare AI training course.
+  Source: https://www.eventbrite.com/e/ai-skills-for-healthcare-1-day-begin
+ ner-to-intermediate-course-sydney-tickets-1977358628888
 LOCATION:Regus - Sydney\, Balmain\, Sydney\, NSW
-URL:https://www.eventbrite.com/e/ai-skills-for-healthcare-1-day-beginner-to-intermediate-course-sydney-tickets-1977358628888
+URL:https://www.eventbrite.com/e/ai-skills-for-healthcare-1-day-beginner-to
+ -intermediate-course-sydney-tickets-1977358628888
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-tech-ai-proficiency-2026-05-01@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260430T230000Z
-DTEND:20260430T230000Z
-SUMMARY:Technology & AI Proficiency Enhancement – 1 Day Workshop in Sydney
-DESCRIPTION:Sydney workshop on general technology and AI proficiency development. Source: https://www.eventbrite.com/e/technology-ai-proficiency-enhancement-1-day-workshop-in-sydney-tickets-1975622570290
+SUMMARY:Technology & AI Proficiency Enhancement – 1 Day Workshop in Sydne
+ y
+DESCRIPTION:Sydney workshop on general technology and AI proficiency develo
+ pment. Source: https://www.eventbrite.com/e/technology-ai-proficiency-enha
+ ncement-1-day-workshop-in-sydney-tickets-1975622570290
 LOCATION:Regus - Sydney\, Balmain\, Sydney\, NSW
-URL:https://www.eventbrite.com/e/technology-ai-proficiency-enhancement-1-day-workshop-in-sydney-tickets-1975622570290
+URL:https://www.eventbrite.com/e/technology-ai-proficiency-enhancement-1-da
+ y-workshop-in-sydney-tickets-1975622570290
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-autonomous-ai-agents-2026-05-01@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260501T053000Z
 DTEND:20260501T073000Z
 SUMMARY:Build Autonomous AI Agents: 2-Hour Masterclass
-DESCRIPTION:Generative AI and agent-building masterclass tied to the Melbourne AI community. Source: https://www.meetup.com/ai-australia-community-giofai/events/313487337/
+DESCRIPTION:Generative AI and agent-building masterclass tied to the Melbou
+ rne AI community. Source: https://www.meetup.com/ai-australia-community-gi
+ ofai/events/313487337/
 LOCATION:Melbourne / community-hosted\, Melbourne\, VIC
 URL:https://www.meetup.com/ai-australia-community-giofai/events/313487337/
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-r-data-science-2026-05-02@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260501T230000Z
-DTEND:20260501T230000Z
 SUMMARY:R Data Science Accelerator: 1 Day Workshop\, Sydney
-DESCRIPTION:Sydney R-focused data science accelerator workshop. Source: https://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-sydney-tickets-1977693023070
+DESCRIPTION:Sydney R-focused data science accelerator workshop. Source: htt
+ ps://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-sydney
+ -tickets-1977693023070
 LOCATION:Regus - Sydney\, Balmain\, Sydney\, NSW
-URL:https://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-sydney-tickets-1977693023070
+URL:https://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-
+ sydney-tickets-1977693023070
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-ai-skills-healthcare-2026-05-04@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260503T230000Z
-DTEND:20260503T230000Z
-SUMMARY:AI Skills for Healthcare: 1 Day Beginner to Intermediate Course\, Melbourne
-DESCRIPTION:Melbourne beginner-to-intermediate healthcare AI training course. Source: https://www.eventbrite.com/e/ai-skills-for-healthcare-1-day-beginner-to-intermediate-course-melbourne-tickets-1977358672017
+SUMMARY:AI Skills for Healthcare: 1 Day Beginner to Intermediate Course\, M
+ elbourne
+DESCRIPTION:Melbourne beginner-to-intermediate healthcare AI training cours
+ e. Source: https://www.eventbrite.com/e/ai-skills-for-healthcare-1-day-beg
+ inner-to-intermediate-course-melbourne-tickets-1977358672017
 LOCATION:Regus 120 Collins Street\, Melbourne\, VIC
-URL:https://www.eventbrite.com/e/ai-skills-for-healthcare-1-day-beginner-to-intermediate-course-melbourne-tickets-1977358672017
+URL:https://www.eventbrite.com/e/ai-skills-for-healthcare-1-day-beginner-to
+ -intermediate-course-melbourne-tickets-1977358672017
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-tech-ai-proficiency-2026-05-04@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260503T230000Z
-DTEND:20260503T230000Z
-SUMMARY:Technology & AI Proficiency Enhancement – 1 Day Workshop in Melbourne
-DESCRIPTION:Melbourne workshop focused on general technology and AI proficiency development. Source: https://www.eventbrite.com/e/technology-ai-proficiency-enhancement-1-day-workshop-in-melbourne-tickets-1975622653539
+SUMMARY:Technology & AI Proficiency Enhancement – 1 Day Workshop in Melbo
+ urne
+DESCRIPTION:Melbourne workshop focused on general technology and AI profici
+ ency development. Source: https://www.eventbrite.com/e/technology-ai-profi
+ ciency-enhancement-1-day-workshop-in-melbourne-tickets-1975622653539
 LOCATION:Regus 120 Collins Street\, Melbourne\, VIC
-URL:https://www.eventbrite.com/e/technology-ai-proficiency-enhancement-1-day-workshop-in-melbourne-tickets-1975622653539
-END:VEVENT
-BEGIN:VEVENT
-UID:adelaide-ai-powered-agent-2026-05-05@ai-events-australia
-DTSTAMP:20260418T013105Z
-DTSTART:20260504T233000Z
-DTEND:20260505T013000Z
-SUMMARY:The AI-Powered Agent
-DESCRIPTION:Adelaide event focused on AI-powered agents and practical deployment ideas. Source: https://www.eventbrite.com.au/e/the-ai-powered-agent-registration-1986793535949
-LOCATION:Stamford Grand Adelaide Hotel\, Adelaide\, SA
-URL:https://www.eventbrite.com.au/e/the-ai-powered-agent-registration-1986793535949
+URL:https://www.eventbrite.com/e/technology-ai-proficiency-enhancement-1-da
+ y-workshop-in-melbourne-tickets-1975622653539
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-ai-skills-healthcare-2026-05-05@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260504T230000Z
 DTEND:20260505T070000Z
-SUMMARY:AI Skills for Healthcare: 1 Day Beginner to Intermediate Course\, Brisbane
-DESCRIPTION:Brisbane healthcare-focused AI skills course for beginner to intermediate participants. Source: https://www.eventbrite.com/e/ai-skills-for-healthcare-1-day-beginner-to-intermediate-course-brisbane-tickets-1977357179553
+SUMMARY:AI Skills for Healthcare: 1 Day Beginner to Intermediate Course\, B
+ risbane
+DESCRIPTION:Brisbane healthcare-focused AI skills course for beginner to in
+ termediate participants. Source: https://www.eventbrite.com/e/ai-skills-fo
+ r-healthcare-1-day-beginner-to-intermediate-course-brisbane-tickets-197735
+ 7179553
 LOCATION:Regus-Brisbane – Spaces Jubilee Place\, Brisbane\, QLD
-URL:https://www.eventbrite.com/e/ai-skills-for-healthcare-1-day-beginner-to-intermediate-course-brisbane-tickets-1977357179553
+URL:https://www.eventbrite.com/e/ai-skills-for-healthcare-1-day-beginner-to
+ -intermediate-course-brisbane-tickets-1977357179553
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-content-curation-ai-2026-05-05@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260504T230000Z
-DTEND:20260504T230000Z
-SUMMARY:Content Curation with AI Basics: 1 Day Productivity Training in Melbourne
-DESCRIPTION:Melbourne productivity training on content curation with AI support. Source: https://www.eventbrite.com/e/content-curation-with-ai-basics-1-day-productivity-training-in-melbourne-tickets-1975920004925
+SUMMARY:Content Curation with AI Basics: 1 Day Productivity Training in Mel
+ bourne
+DESCRIPTION:Melbourne productivity training on content curation with AI sup
+ port. Source: https://www.eventbrite.com/e/content-curation-with-ai-basics
+ -1-day-productivity-training-in-melbourne-tickets-1975920004925
 LOCATION:Regus 120 Collins Street\, Melbourne\, VIC
-URL:https://www.eventbrite.com/e/content-curation-with-ai-basics-1-day-productivity-training-in-melbourne-tickets-1975920004925
+URL:https://www.eventbrite.com/e/content-curation-with-ai-basics-1-day-prod
+ uctivity-training-in-melbourne-tickets-1975920004925
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-ai-prompting-tech-writers-2026-05-05@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260504T230000Z
-DTEND:20260504T230000Z
 SUMMARY:AI-Powered Prompting for Tech Writers – 1 Day Training in Sydney
-DESCRIPTION:Sydney workshop on prompting techniques for technical writing with AI tools. Source: https://www.eventbrite.com/e/ai-powered-prompting-for-tech-writers-1-day-training-in-sydney-tickets-1979215987297
+DESCRIPTION:Sydney workshop on prompting techniques for technical writing w
+ ith AI tools. Source: https://www.eventbrite.com/e/ai-powered-prompting-fo
+ r-tech-writers-1-day-training-in-sydney-tickets-1979215987297
 LOCATION:Regus - Sydney\, Balmain\, Sydney\, NSW
-URL:https://www.eventbrite.com/e/ai-powered-prompting-for-tech-writers-1-day-training-in-sydney-tickets-1979215987297
+URL:https://www.eventbrite.com/e/ai-powered-prompting-for-tech-writers-1-da
+ y-training-in-sydney-tickets-1979215987297
 END:VEVENT
 BEGIN:VEVENT
 UID:canberra-python-data-science-2026-05-05@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260504T230000Z
-DTEND:20260504T230000Z
 SUMMARY:Python for Data Science: 1-Day Industry Workshop in Canberra
-DESCRIPTION:Canberra workshop covering Python for data science practice. Source: https://www.eventbrite.com/e/python-for-data-science-1-day-industry-workshop-in-canberra-tickets-1981084808993
+DESCRIPTION:Canberra workshop covering Python for data science practice. So
+ urce: https://www.eventbrite.com/e/python-for-data-science-1-day-industry-
+ workshop-in-canberra-tickets-1981084808993
 LOCATION:Regus - Canberra\, Gateway Business Center\, Canberra\, ACT
-URL:https://www.eventbrite.com/e/python-for-data-science-1-day-industry-workshop-in-canberra-tickets-1981084808993
+URL:https://www.eventbrite.com/e/python-for-data-science-1-day-industry-wor
+ kshop-in-canberra-tickets-1981084808993
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-tech-ai-proficiency-2026-05-05@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260504T230000Z
-DTEND:20260504T230000Z
-SUMMARY:Technology & AI Proficiency Enhancement – 1 Day Workshop in Brisbane
-DESCRIPTION:Brisbane workshop on general technology and AI proficiency development. Source: https://www.eventbrite.com/e/technology-ai-proficiency-enhancement-1-day-workshop-in-brisbane-tickets-1975622716728
+SUMMARY:Technology & AI Proficiency Enhancement – 1 Day Workshop in Brisb
+ ane
+DESCRIPTION:Brisbane workshop on general technology and AI proficiency deve
+ lopment. Source: https://www.eventbrite.com/e/technology-ai-proficiency-en
+ hancement-1-day-workshop-in-brisbane-tickets-1975622716728
 LOCATION:Regus-Brisbane – Spaces Jubilee Place\, Brisbane\, QLD
-URL:https://www.eventbrite.com/e/technology-ai-proficiency-enhancement-1-day-workshop-in-brisbane-tickets-1975622716728
+URL:https://www.eventbrite.com/e/technology-ai-proficiency-enhancement-1-da
+ y-workshop-in-brisbane-tickets-1975622716728
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-python-regression-2026-05-05@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260504T230000Z
-DTEND:20260504T230000Z
 SUMMARY:Python Regression Accelerator: 1 Day Workshop in Brisbane
-DESCRIPTION:Brisbane Python workshop focused on regression techniques for data analysis. Source: https://www.eventbrite.com/e/python-regression-accelerator-1-day-workshop-in-brisbane-tickets-1977360523555
+DESCRIPTION:Brisbane Python workshop focused on regression techniques for d
+ ata analysis. Source: https://www.eventbrite.com/e/python-regression-accel
+ erator-1-day-workshop-in-brisbane-tickets-1977360523555
 LOCATION:Regus-Brisbane – Spaces Jubilee Place\, Brisbane\, QLD
-URL:https://www.eventbrite.com/e/python-regression-accelerator-1-day-workshop-in-brisbane-tickets-1977360523555
+URL:https://www.eventbrite.com/e/python-regression-accelerator-1-day-worksh
+ op-in-brisbane-tickets-1977360523555
+END:VEVENT
+BEGIN:VEVENT
+UID:adelaide-ai-powered-agent-2026-05-05@ai-events-australia
+DTSTAMP:20261212T101155Z
+DTSTART:20260504T233000Z
+DTEND:20260505T013000Z
+SUMMARY:The AI-Powered Agent
+DESCRIPTION:Adelaide event focused on AI-powered agents and practical deplo
+ yment ideas. Source: https://www.eventbrite.com.au/e/the-ai-powered-agent-
+ registration-1986793535949
+LOCATION:Stamford Grand Adelaide Hotel\, Adelaide\, SA
+URL:https://www.eventbrite.com.au/e/the-ai-powered-agent-registration-19867
+ 93535949
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-generative-ai-society-workplace-2026-05-05@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260505T050000Z
-DTEND:20260505T050000Z
 SUMMARY:Generative AI for Society and Workplace | Sydney
-DESCRIPTION:Sydney event on generative AI use across workplace and society contexts. Source: https://www.eventbrite.com.au/e/generative-ai-for-society-and-workplace-sydney-tickets-1147866743329
+DESCRIPTION:Sydney event on generative AI use across workplace and society
+  contexts. Source: https://www.eventbrite.com.au/e/generative-ai-for-socie
+ ty-and-workplace-sydney-tickets-1147866743329
 LOCATION:Sydney\, NSW
-URL:https://www.eventbrite.com.au/e/generative-ai-for-society-and-workplace-sydney-tickets-1147866743329
+URL:https://www.eventbrite.com.au/e/generative-ai-for-society-and-workplace
+ -sydney-tickets-1147866743329
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-desci-2026-05-05@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260505T050000Z
-DTEND:20260505T050000Z
 SUMMARY:Decrypting DeSci (Decentralized Science) | Sydney
-DESCRIPTION:Sydney talk on decentralized science and adjacent research-tech themes. Source: https://www.eventbrite.com.au/e/decrypting-desci-decentralized-science-sydney-tickets-1835672719519
+DESCRIPTION:Sydney talk on decentralized science and adjacent research-tech
+  themes. Source: https://www.eventbrite.com.au/e/decrypting-desci-decentra
+ lized-science-sydney-tickets-1835672719519
 LOCATION:Sydney\, NSW
-URL:https://www.eventbrite.com.au/e/decrypting-desci-decentralized-science-sydney-tickets-1835672719519
+URL:https://www.eventbrite.com.au/e/decrypting-desci-decentralized-science-
+ sydney-tickets-1835672719519
 END:VEVENT
 BEGIN:VEVENT
-UID:melbourne-generative-ai-society-workplace-2026-05-05@ai-events-australia
-DTSTAMP:20260418T013105Z
+UID:melbourne-generative-ai-society-workplace-2026-05-05@ai-events-australi
+ a
+DTSTAMP:20261212T101155Z
 DTSTART:20260505T050000Z
-DTEND:20260505T050000Z
 SUMMARY:Generative AI for Society and Workplace | Melbourne
-DESCRIPTION:Melbourne event on generative AI use across workplace and society contexts. Source: https://www.eventbrite.com.au/e/generative-ai-for-society-and-workplace-melbourne-tickets-1147869541699
+DESCRIPTION:Melbourne event on generative AI use across workplace and socie
+ ty contexts. Source: https://www.eventbrite.com.au/e/generative-ai-for-soc
+ iety-and-workplace-melbourne-tickets-1147869541699
 LOCATION:Melbourne\, VIC
-URL:https://www.eventbrite.com.au/e/generative-ai-for-society-and-workplace-melbourne-tickets-1147869541699
+URL:https://www.eventbrite.com.au/e/generative-ai-for-society-and-workplace
+ -melbourne-tickets-1147869541699
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-generative-ai-society-workplace-2026-05-05@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260505T050000Z
-DTEND:20260505T050000Z
 SUMMARY:Generative AI for Society and Workplace | Brisbane
-DESCRIPTION:Brisbane event on generative AI use across workplace and society contexts. Source: https://www.eventbrite.com.au/e/generative-ai-for-society-and-workplace-brisbane-tickets-1147871106379
+DESCRIPTION:Brisbane event on generative AI use across workplace and societ
+ y contexts. Source: https://www.eventbrite.com.au/e/generative-ai-for-soci
+ ety-and-workplace-brisbane-tickets-1147871106379
 LOCATION:Brisbane\, QLD
-URL:https://www.eventbrite.com.au/e/generative-ai-for-society-and-workplace-brisbane-tickets-1147871106379
+URL:https://www.eventbrite.com.au/e/generative-ai-for-society-and-workplace
+ -brisbane-tickets-1147871106379
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-desci-2026-05-05@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260505T050000Z
-DTEND:20260505T050000Z
 SUMMARY:Decrypting DeSci (Decentralized Science) | Brisbane
-DESCRIPTION:Brisbane talk on decentralized science and adjacent research-tech themes. Source: https://www.eventbrite.com.au/e/decrypting-desci-decentralized-science-brisbane-tickets-1835682558949
+DESCRIPTION:Brisbane talk on decentralized science and adjacent research-te
+ ch themes. Source: https://www.eventbrite.com.au/e/decrypting-desci-decent
+ ralized-science-brisbane-tickets-1835682558949
 LOCATION:Brisbane\, QLD
-URL:https://www.eventbrite.com.au/e/decrypting-desci-decentralized-science-brisbane-tickets-1835682558949
+URL:https://www.eventbrite.com.au/e/decrypting-desci-decentralized-science-
+ brisbane-tickets-1835682558949
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-genesis-generative-ai-2026-05-05@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260505T070000Z
 DTEND:20260505T090000Z
 SUMMARY:GENESIS - The Generative AI Filmmaker's Networking Event
-DESCRIPTION:Melbourne networking event at the intersection of generative AI and filmmaking. Source: https://www.meetup.com/moviemutuals/events/314159196/
+DESCRIPTION:Melbourne networking event at the intersection of generative AI
+  and filmmaking. Source: https://www.meetup.com/moviemutuals/events/314159
+ 196/
 LOCATION:Movie Mutuals venue\, Melbourne\, VIC
 URL:https://www.meetup.com/moviemutuals/events/314159196/
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-ai-prompting-tech-writers-2026-05-06@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260505T230000Z
-DTEND:20260505T230000Z
-SUMMARY:AI-Powered Prompting for Tech Writers – 1 Day Training in Melbourne
-DESCRIPTION:Melbourne training on prompting techniques for technical writing with AI tools. Source: https://www.eventbrite.com/e/ai-powered-prompting-for-tech-writers-1-day-training-in-melbourne-tickets-1979216023405
+SUMMARY:AI-Powered Prompting for Tech Writers – 1 Day Training in Melbour
+ ne
+DESCRIPTION:Melbourne training on prompting techniques for technical writin
+ g with AI tools. Source: https://www.eventbrite.com/e/ai-powered-prompting
+ -for-tech-writers-1-day-training-in-melbourne-tickets-1979216023405
 LOCATION:Regus 120 Collins Street\, Melbourne\, VIC
-URL:https://www.eventbrite.com/e/ai-powered-prompting-for-tech-writers-1-day-training-in-melbourne-tickets-1979216023405
+URL:https://www.eventbrite.com/e/ai-powered-prompting-for-tech-writers-1-da
+ y-training-in-melbourne-tickets-1979216023405
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-content-curation-ai-2026-05-06@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260505T230000Z
-DTEND:20260505T230000Z
-SUMMARY:Content Curation with AI Basics: 1 Day Productivity Training in Brisbane
-DESCRIPTION:Brisbane productivity training on content curation with AI support. Source: https://www.eventbrite.com/e/content-curation-with-ai-basics-1-day-productivity-training-in-brisbane-tickets-1975920065105
+SUMMARY:Content Curation with AI Basics: 1 Day Productivity Training in Bri
+ sbane
+DESCRIPTION:Brisbane productivity training on content curation with AI supp
+ ort. Source: https://www.eventbrite.com/e/content-curation-with-ai-basics-
+ 1-day-productivity-training-in-brisbane-tickets-1975920065105
 LOCATION:Riparian Plaza\, Brisbane\, QLD
-URL:https://www.eventbrite.com/e/content-curation-with-ai-basics-1-day-productivity-training-in-brisbane-tickets-1975920065105
+URL:https://www.eventbrite.com/e/content-curation-with-ai-basics-1-day-prod
+ uctivity-training-in-brisbane-tickets-1975920065105
 END:VEVENT
 BEGIN:VEVENT
 UID:hobart-ai-powered-leadership-2026-05-06@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260505T230000Z
-DTEND:20260505T230000Z
-SUMMARY:AI-Powered Leadership: 1 Day Workshop for Next-Gen Leaders in Hobart
-DESCRIPTION:Hobart leadership workshop on using AI effectively in modern organizations. Source: https://www.eventbrite.com/e/ai-powered-leadership-1-day-workshop-for-next-gen-leaders-in-hobart-tickets-1985901749592
+SUMMARY:AI-Powered Leadership: 1 Day Workshop for Next-Gen Leaders in Hobar
+ t
+DESCRIPTION:Hobart leadership workshop on using AI effectively in modern or
+ ganizations. Source: https://www.eventbrite.com/e/ai-powered-leadership-1-
+ day-workshop-for-next-gen-leaders-in-hobart-tickets-1985901749592
 LOCATION:Hobart\, TAS
-URL:https://www.eventbrite.com/e/ai-powered-leadership-1-day-workshop-for-next-gen-leaders-in-hobart-tickets-1985901749592
+URL:https://www.eventbrite.com/e/ai-powered-leadership-1-day-workshop-for-n
+ ext-gen-leaders-in-hobart-tickets-1985901749592
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-ethical-ai-governance-2026-05-07@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260506T230000Z
-DTEND:20260506T230000Z
-SUMMARY:Ethical AI & Technology Governance Basics – 1 Day Workshop in Melbourne
-DESCRIPTION:Melbourne workshop on ethical AI and technology governance basics. Source: https://www.eventbrite.com/e/ethical-ai-technology-governance-basics-1-day-workshop-in-melbourne-tickets-1968488500094
+SUMMARY:Ethical AI & Technology Governance Basics – 1 Day Workshop in Mel
+ bourne
+DESCRIPTION:Melbourne workshop on ethical AI and technology governance basi
+ cs. Source: https://www.eventbrite.com/e/ethical-ai-technology-governance-
+ basics-1-day-workshop-in-melbourne-tickets-1968488500094
 LOCATION:Regus 120 Collins Street\, Melbourne\, VIC
-URL:https://www.eventbrite.com/e/ethical-ai-technology-governance-basics-1-day-workshop-in-melbourne-tickets-1968488500094
+URL:https://www.eventbrite.com/e/ethical-ai-technology-governance-basics-1-
+ day-workshop-in-melbourne-tickets-1968488500094
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-bioinformatics-visualization-2026-05-07@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260506T230000Z
-DTEND:20260506T230000Z
-SUMMARY:Bioinformatics & Data Visualization: 1 Day Step-Up Course in Brisbane
-DESCRIPTION:Brisbane step-up course on bioinformatics and data visualization. Source: https://www.eventbrite.com/e/bioinformatics-data-visualization-1-day-step-up-course-in-brisbane-tickets-1976442190797
+SUMMARY:Bioinformatics & Data Visualization: 1 Day Step-Up Course in Brisba
+ ne
+DESCRIPTION:Brisbane step-up course on bioinformatics and data visualizatio
+ n. Source: https://www.eventbrite.com/e/bioinformatics-data-visualization-
+ 1-day-step-up-course-in-brisbane-tickets-1976442190797
 LOCATION:Spaces Jubilee Place Fortitude Valley\, Brisbane\, QLD
-URL:https://www.eventbrite.com/e/bioinformatics-data-visualization-1-day-step-up-course-in-brisbane-tickets-1976442190797
+URL:https://www.eventbrite.com/e/bioinformatics-data-visualization-1-day-st
+ ep-up-course-in-brisbane-tickets-1976442190797
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-r-data-science-2026-05-07@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260506T230000Z
-DTEND:20260506T230000Z
 SUMMARY:R Data Science Accelerator: 1 Day Workshop\, Brisbane
-DESCRIPTION:Brisbane R-focused data science accelerator workshop. Source: https://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-brisbane-tickets-1977693715140
+DESCRIPTION:Brisbane R-focused data science accelerator workshop. Source: h
+ ttps://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-bris
+ bane-tickets-1977693715140
 LOCATION:Regus-Brisbane – Spaces Jubilee Place\, Brisbane\, QLD
-URL:https://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-brisbane-tickets-1977693715140
+URL:https://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-
+ brisbane-tickets-1977693715140
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-ai-editing-proofreading-2026-05-07@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260506T230000Z
-DTEND:20260506T230000Z
 SUMMARY:AI-Powered Editing & Proofreading Mastery: 1 Day Course in Brisbane
-DESCRIPTION:Brisbane course on AI-supported editing and proofreading workflows. Source: https://www.eventbrite.com/e/ai-powered-editing-proofreading-mastery-1-day-course-in-brisbane-tickets-1980071009692
+DESCRIPTION:Brisbane course on AI-supported editing and proofreading workfl
+ ows. Source: https://www.eventbrite.com/e/ai-powered-editing-proofreading-
+ mastery-1-day-course-in-brisbane-tickets-1980071009692
 LOCATION:Regus-Brisbane – Spaces Jubilee Place\, Brisbane\, QLD
-URL:https://www.eventbrite.com/e/ai-powered-editing-proofreading-mastery-1-day-course-in-brisbane-tickets-1980071009692
+URL:https://www.eventbrite.com/e/ai-powered-editing-proofreading-mastery-1-
+ day-course-in-brisbane-tickets-1980071009692
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-ai-prompting-tech-writers-2026-05-07@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260506T230000Z
-DTEND:20260506T230000Z
-SUMMARY:AI-Powered Prompting for Tech Writers – 1 Day Training in Brisbane
-DESCRIPTION:Brisbane workshop on prompting techniques for technical writing with AI tools. Source: https://www.eventbrite.com/e/ai-powered-prompting-for-tech-writers-1-day-training-in-brisbane-tickets-1979216039453
+SUMMARY:AI-Powered Prompting for Tech Writers – 1 Day Training in Brisban
+ e
+DESCRIPTION:Brisbane workshop on prompting techniques for technical writing
+  with AI tools. Source: https://www.eventbrite.com/e/ai-powered-prompting-
+ for-tech-writers-1-day-training-in-brisbane-tickets-1979216039453
 LOCATION:Regus-Brisbane – Spaces Jubilee Place\, Brisbane\, QLD
-URL:https://www.eventbrite.com/e/ai-powered-prompting-for-tech-writers-1-day-training-in-brisbane-tickets-1979216039453
+URL:https://www.eventbrite.com/e/ai-powered-prompting-for-tech-writers-1-da
+ y-training-in-brisbane-tickets-1979216039453
 END:VEVENT
 BEGIN:VEVENT
 UID:canberra-ai-skills-healthcare-2026-05-08@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260507T230000Z
 DTEND:20260508T070000Z
-SUMMARY:AI Skills for Healthcare: 1 Day Beginner to Intermediate Course\, Canberra
-DESCRIPTION:Canberra AI skills course for healthcare applications. Source: https://www.eventbrite.com/e/ai-skills-for-healthcare-1-day-beginner-to-intermediate-course-canberra-tickets-1977357998001
+SUMMARY:AI Skills for Healthcare: 1 Day Beginner to Intermediate Course\, C
+ anberra
+DESCRIPTION:Canberra AI skills course for healthcare applications. Source:
+  https://www.eventbrite.com/e/ai-skills-for-healthcare-1-day-beginner-to-i
+ ntermediate-course-canberra-tickets-1977357998001
 LOCATION:Regus - Canberra\, Gateway Business Center\, Canberra\, ACT
-URL:https://www.eventbrite.com/e/ai-skills-for-healthcare-1-day-beginner-to-intermediate-course-canberra-tickets-1977357998001
+URL:https://www.eventbrite.com/e/ai-skills-for-healthcare-1-day-beginner-to
+ -intermediate-course-canberra-tickets-1977357998001
 END:VEVENT
 BEGIN:VEVENT
 UID:gold-coast-python-data-science-2026-05-08@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260507T230000Z
-DTEND:20260507T230000Z
 SUMMARY:Python for Data Science: 1-Day Industry Workshop in Gold Coast
-DESCRIPTION:Gold Coast workshop covering Python for data science practice. Source: https://www.eventbrite.com/e/python-for-data-science-1-day-industry-workshop-in-gold-coast-tickets-1981085217214
+DESCRIPTION:Gold Coast workshop covering Python for data science practice.
+  Source: https://www.eventbrite.com/e/python-for-data-science-1-day-indust
+ ry-workshop-in-gold-coast-tickets-1981085217214
 LOCATION:Regus Surfers Paradise\, Gold Coast\, QLD
-URL:https://www.eventbrite.com/e/python-for-data-science-1-day-industry-workshop-in-gold-coast-tickets-1981085217214
+URL:https://www.eventbrite.com/e/python-for-data-science-1-day-industry-wor
+ kshop-in-gold-coast-tickets-1981085217214
 END:VEVENT
 BEGIN:VEVENT
 UID:canberra-r-data-science-2026-05-10@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260509T230000Z
-DTEND:20260509T230000Z
 SUMMARY:R Data Science Accelerator: 1 Day Workshop\, Canberra
-DESCRIPTION:Additional Canberra date for the R-focused data science accelerator workshop series. Source: https://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-canberra-tickets-1977695163472
+DESCRIPTION:Additional Canberra date for the R-focused data science acceler
+ ator workshop series. Source: https://www.eventbrite.com/e/r-data-science-
+ accelerator-1-day-workshop-canberra-tickets-1977695163472
 LOCATION:Regus - Canberra\, Gateway Business Center\, Canberra\, ACT
-URL:https://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-canberra-tickets-1977695163472
+URL:https://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-
+ canberra-tickets-1977695163472
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-ai-marketing-innovation-2026-05-12@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260512T050000Z
-DTEND:20260512T050000Z
 SUMMARY:Harnessing AI for Marketing Innovation | Melbourne
-DESCRIPTION:Melbourne event on applying AI to marketing innovation and campaign strategy. Source: https://www.eventbrite.com.au/e/harnessing-ai-for-marketing-innovation-melbourne-tickets-1052300648567
+DESCRIPTION:Melbourne event on applying AI to marketing innovation and camp
+ aign strategy. Source: https://www.eventbrite.com.au/e/harnessing-ai-for-m
+ arketing-innovation-melbourne-tickets-1052300648567
 LOCATION:Melbourne\, VIC
-URL:https://www.eventbrite.com.au/e/harnessing-ai-for-marketing-innovation-melbourne-tickets-1052300648567
+URL:https://www.eventbrite.com.au/e/harnessing-ai-for-marketing-innovation-
+ melbourne-tickets-1052300648567
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-ai-marketing-innovation-2026-05-12@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260512T050000Z
-DTEND:20260512T050000Z
 SUMMARY:Harnessing AI for Marketing Innovation | Sydney
-DESCRIPTION:Sydney event on using AI to drive marketing innovation and strategy. Source: https://www.eventbrite.com.au/e/harnessing-ai-for-marketing-innovation-sydney-tickets-1052231391417
+DESCRIPTION:Sydney event on using AI to drive marketing innovation and stra
+ tegy. Source: https://www.eventbrite.com.au/e/harnessing-ai-for-marketing-
+ innovation-sydney-tickets-1052231391417
 LOCATION:Sydney\, NSW
-URL:https://www.eventbrite.com.au/e/harnessing-ai-for-marketing-innovation-sydney-tickets-1052231391417
+URL:https://www.eventbrite.com.au/e/harnessing-ai-for-marketing-innovation-
+ sydney-tickets-1052231391417
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-ai-marketing-innovation-2026-05-12@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260512T050000Z
-DTEND:20260512T050000Z
 SUMMARY:Harnessing AI for Marketing Innovation | Brisbane
-DESCRIPTION:Brisbane event on using AI to drive marketing innovation and strategy. Source: https://www.eventbrite.com.au/e/harnessing-ai-for-marketing-innovation-brisbane-tickets-1052301370727
+DESCRIPTION:Brisbane event on using AI to drive marketing innovation and st
+ rategy. Source: https://www.eventbrite.com.au/e/harnessing-ai-for-marketin
+ g-innovation-brisbane-tickets-1052301370727
 LOCATION:Brisbane\, QLD
-URL:https://www.eventbrite.com.au/e/harnessing-ai-for-marketing-innovation-brisbane-tickets-1052301370727
+URL:https://www.eventbrite.com.au/e/harnessing-ai-for-marketing-innovation-
+ brisbane-tickets-1052301370727
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-ethical-ai-governance-2026-05-13@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260513T090000Z
-DTEND:20260513T090000Z
-SUMMARY:Ethical AI & Technology Governance Basics – 1 Day Workshop in Sydney
-DESCRIPTION:Sydney workshop on ethical AI and technology governance fundamentals. Source: https://www.eventbrite.com/e/ethical-ai-technology-governance-basics-1-day-workshop-in-sydney-tickets-1968450021002
+SUMMARY:Ethical AI & Technology Governance Basics – 1 Day Workshop in Syd
+ ney
+DESCRIPTION:Sydney workshop on ethical AI and technology governance fundame
+ ntals. Source: https://www.eventbrite.com/e/ethical-ai-technology-governan
+ ce-basics-1-day-workshop-in-sydney-tickets-1968450021002
 LOCATION:Regus - Sydney\, Balmain\, Sydney\, NSW
-URL:https://www.eventbrite.com/e/ethical-ai-technology-governance-basics-1-day-workshop-in-sydney-tickets-1968450021002
+URL:https://www.eventbrite.com/e/ethical-ai-technology-governance-basics-1-
+ day-workshop-in-sydney-tickets-1968450021002
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-business-innovation-ai-2026-05-14@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260513T230000Z
-DTEND:20260513T230000Z
 SUMMARY:Business Innovation with AI: 1 Day Session in Sydney
-DESCRIPTION:Sydney workshop on business innovation using AI tools and practical workflows. Source: https://www.eventbrite.com/e/business-innovation-with-ai-1-day-session-in-sydney-tickets-1979499107116
+DESCRIPTION:Sydney workshop on business innovation using AI tools and pract
+ ical workflows. Source: https://www.eventbrite.com/e/business-innovation-w
+ ith-ai-1-day-session-in-sydney-tickets-1979499107116
 LOCATION:Regus - Sydney\, Balmain\, Sydney\, NSW
-URL:https://www.eventbrite.com/e/business-innovation-with-ai-1-day-session-in-sydney-tickets-1979499107116
+URL:https://www.eventbrite.com/e/business-innovation-with-ai-1-day-session-
+ in-sydney-tickets-1979499107116
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-essential-human-skills-ai-2026-05-14@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260513T230000Z
-DTEND:20260513T230000Z
-SUMMARY:Essential Human Skills for AI & Remote Work: 1 Day Training in Sydney
-DESCRIPTION:Sydney training event on the human skills needed alongside AI and remote work. Source: https://www.eventbrite.com/e/essential-human-skills-for-ai-remote-work-1-day-training-in-sydney-tickets-1979843304620
+SUMMARY:Essential Human Skills for AI & Remote Work: 1 Day Training in Sydn
+ ey
+DESCRIPTION:Sydney training event on the human skills needed alongside AI a
+ nd remote work. Source: https://www.eventbrite.com/e/essential-human-skill
+ s-for-ai-remote-work-1-day-training-in-sydney-tickets-1979843304620
 LOCATION:Regus - Sydney\, Balmain\, Sydney\, NSW
-URL:https://www.eventbrite.com/e/essential-human-skills-for-ai-remote-work-1-day-training-in-sydney-tickets-1979843304620
+URL:https://www.eventbrite.com/e/essential-human-skills-for-ai-remote-work-
+ 1-day-training-in-sydney-tickets-1979843304620
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-data-science-healthcare-claims-2026-05-14@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260513T230000Z
-DTEND:20260513T230000Z
 SUMMARY:Data Science for Healthcare Claims: 1 Day Training in Brisbane
-DESCRIPTION:Brisbane training session on healthcare claims analysis using data science methods. Source: https://www.eventbrite.com/e/data-science-for-healthcare-claims-1-day-training-in-brisbane-tickets-1977484201479
+DESCRIPTION:Brisbane training session on healthcare claims analysis using d
+ ata science methods. Source: https://www.eventbrite.com/e/data-science-for
+ -healthcare-claims-1-day-training-in-brisbane-tickets-1977484201479
 LOCATION:Regus-Brisbane – Spaces Jubilee Place\, Brisbane\, QLD
-URL:https://www.eventbrite.com/e/data-science-for-healthcare-claims-1-day-training-in-brisbane-tickets-1977484201479
+URL:https://www.eventbrite.com/e/data-science-for-healthcare-claims-1-day-t
+ raining-in-brisbane-tickets-1977484201479
 END:VEVENT
 BEGIN:VEVENT
 UID:gold-coast-r-data-science-2026-05-14@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260513T230000Z
-DTEND:20260513T230000Z
 SUMMARY:R Data Science Accelerator: 1 Day Workshop\, Gold Coast
-DESCRIPTION:Gold Coast R-focused data science accelerator workshop. Source: https://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-gold-coast-tickets-1977695183532
+DESCRIPTION:Gold Coast R-focused data science accelerator workshop. Source:
+  https://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-go
+ ld-coast-tickets-1977695183532
 LOCATION:Regus Surfers Paradise\, Gold Coast\, QLD
-URL:https://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-gold-coast-tickets-1977695183532
+URL:https://www.eventbrite.com/e/r-data-science-accelerator-1-day-workshop-
+ gold-coast-tickets-1977695183532
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-data-science-healthcare-claims-2026-05-18@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260517T230000Z
-DTEND:20260517T230000Z
 SUMMARY:Data Science for Healthcare Claims: 1 Day Training in Sydney
-DESCRIPTION:Sydney training session on healthcare claims analysis using data science methods. Source: https://www.eventbrite.com/e/data-science-for-healthcare-claims-1-day-training-in-sydney-tickets-1977484148320
+DESCRIPTION:Sydney training session on healthcare claims analysis using dat
+ a science methods. Source: https://www.eventbrite.com/e/data-science-for-h
+ ealthcare-claims-1-day-training-in-sydney-tickets-1977484148320
 LOCATION:Regus - Sydney\, Balmain\, Sydney\, NSW
-URL:https://www.eventbrite.com/e/data-science-for-healthcare-claims-1-day-training-in-sydney-tickets-1977484148320
+URL:https://www.eventbrite.com/e/data-science-for-healthcare-claims-1-day-t
+ raining-in-sydney-tickets-1977484148320
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-python-data-science-2026-05-19@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260518T230000Z
-DTEND:20260518T230000Z
 SUMMARY:Python Essentials for Data Science: 1 Day Session in Brisbane
-DESCRIPTION:Brisbane training session covering Python essentials for data science. Source: https://www.eventbrite.com/e/python-essentials-for-data-science-1-day-session-in-brisbane-tickets-1975584391095
+DESCRIPTION:Brisbane training session covering Python essentials for data s
+ cience. Source: https://www.eventbrite.com/e/python-essentials-for-data-sc
+ ience-1-day-session-in-brisbane-tickets-1975584391095
 LOCATION:Regus-Brisbane – Spaces Jubilee Place\, Brisbane\, QLD
-URL:https://www.eventbrite.com/e/python-essentials-for-data-science-1-day-session-in-brisbane-tickets-1975584391095
+URL:https://www.eventbrite.com/e/python-essentials-for-data-science-1-day-s
+ ession-in-brisbane-tickets-1975584391095
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-python-data-science-2026-05-20@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260519T230000Z
-DTEND:20260519T230000Z
 SUMMARY:Python Essentials for Data Science: 1 Day Session in Sydney
-DESCRIPTION:Sydney training session covering Python essentials for data science. Source: https://www.eventbrite.com/e/python-essentials-for-data-science-1-day-session-in-sydney-tickets-1975581522515
+DESCRIPTION:Sydney training session covering Python essentials for data sci
+ ence. Source: https://www.eventbrite.com/e/python-essentials-for-data-scie
+ nce-1-day-session-in-sydney-tickets-1975581522515
 LOCATION:Regus - Sydney\, Balmain\, Sydney\, NSW
-URL:https://www.eventbrite.com/e/python-essentials-for-data-science-1-day-session-in-sydney-tickets-1975581522515
+URL:https://www.eventbrite.com/e/python-essentials-for-data-science-1-day-s
+ ession-in-sydney-tickets-1975581522515
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-python-data-science-2026-05-21@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260520T230000Z
 DTEND:20260521T070000Z
 SUMMARY:Python Essentials for Data Science: 1 Day Session in Melbourne
-DESCRIPTION:Melbourne training session covering Python essentials for data science. Source: https://www.eventbrite.com/e/python-essentials-for-data-science-1-day-session-in-melbourne-tickets-1975583409158
+DESCRIPTION:Melbourne training session covering Python essentials for data
+  science. Source: https://www.eventbrite.com/e/python-essentials-for-data-
+ science-1-day-session-in-melbourne-tickets-1975583409158
 LOCATION:Regus 120 Collins Street\, Melbourne\, VIC
-URL:https://www.eventbrite.com/e/python-essentials-for-data-science-1-day-session-in-melbourne-tickets-1975583409158
+URL:https://www.eventbrite.com/e/python-essentials-for-data-science-1-day-s
+ ession-in-melbourne-tickets-1975583409158
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-ai-editing-proofreading-2026-05-29@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260528T230000Z
-DTEND:20260528T230000Z
-SUMMARY:AI-Powered Editing & Proofreading Mastery: 1 Day Course in Melbourne
-DESCRIPTION:Melbourne course on AI-supported editing and proofreading workflows. Source: https://www.eventbrite.com/e/ai-powered-editing-proofreading-mastery-1-day-course-in-melbourne-tickets-1980070957536
+SUMMARY:AI-Powered Editing & Proofreading Mastery: 1 Day Course in Melbourn
+ e
+DESCRIPTION:Melbourne course on AI-supported editing and proofreading workf
+ lows. Source: https://www.eventbrite.com/e/ai-powered-editing-proofreading
+ -mastery-1-day-course-in-melbourne-tickets-1980070957536
 LOCATION:Regus 120 Collins Street\, Melbourne\, VIC
-URL:https://www.eventbrite.com/e/ai-powered-editing-proofreading-mastery-1-day-course-in-melbourne-tickets-1980070957536
+URL:https://www.eventbrite.com/e/ai-powered-editing-proofreading-mastery-1-
+ day-course-in-melbourne-tickets-1980070957536
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-ai-tools-education-2026-05-29@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260528T230000Z
-DTEND:20260528T230000Z
 SUMMARY:AI Tools for Modern Education: 1 Day Training in Brisbane
-DESCRIPTION:Brisbane training session on AI tools for education and teaching workflows. Source: https://www.eventbrite.com/e/ai-tools-for-modern-education-1-day-training-in-brisbane-tickets-1979508007738
+DESCRIPTION:Brisbane training session on AI tools for education and teachin
+ g workflows. Source: https://www.eventbrite.com/e/ai-tools-for-modern-educ
+ ation-1-day-training-in-brisbane-tickets-1979508007738
 LOCATION:Regus-Brisbane – Spaces Jubilee Place\, Brisbane\, QLD
-URL:https://www.eventbrite.com/e/ai-tools-for-modern-education-1-day-training-in-brisbane-tickets-1979508007738
+URL:https://www.eventbrite.com/e/ai-tools-for-modern-education-1-day-traini
+ ng-in-brisbane-tickets-1979508007738
 END:VEVENT
 BEGIN:VEVENT
 UID:brisbane-qld-ai-festival-2026-05-29@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260529T000000Z
-DTEND:20260529T000000Z
 SUMMARY:Qld AI Festival 2026 - Friday 29th May
-DESCRIPTION:Queensland AI festival event in Brisbane City. Source: https://www.eventbrite.com.au/e/qld-ai-festival-2026-friday-29th-may-tickets-1983076567396
+DESCRIPTION:Queensland AI festival event in Brisbane City. Source: https://
+ www.eventbrite.com.au/e/qld-ai-festival-2026-friday-29th-may-tickets-19830
+ 76567396
 LOCATION:Capri By Fraser\, Brisbane\, Brisbane\, QLD
-URL:https://www.eventbrite.com.au/e/qld-ai-festival-2026-friday-29th-may-tickets-1983076567396
+URL:https://www.eventbrite.com.au/e/qld-ai-festival-2026-friday-29th-may-ti
+ ckets-1983076567396
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-data-in-schools-2026-06-18@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260617T223000Z
-DTEND:20260617T223000Z
 SUMMARY:Data in Schools MEL2026
-DESCRIPTION:Melbourne event focused on data in schools and education data practice. Source: https://www.eventbrite.com/e/data-in-schools-mel2026-tickets-1970040072890
+DESCRIPTION:Melbourne event focused on data in schools and education data p
+ ractice. Source: https://www.eventbrite.com/e/data-in-schools-mel2026-tick
+ ets-1970040072890
 LOCATION:Melbourne Connect\, Melbourne\, VIC
-URL:https://www.eventbrite.com/e/data-in-schools-mel2026-tickets-1970040072890
+URL:https://www.eventbrite.com/e/data-in-schools-mel2026-tickets-1970040072
+ 890
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-ai-cybersecurity-summit-2026-06-19@ai-events-australia
-DTSTAMP:20260418T013105Z
+DTSTAMP:20261212T101155Z
 DTSTART:20260618T213000Z
-DTEND:20260618T213000Z
 SUMMARY:National AI & Cybersecurity Leadership Summit 2026
-DESCRIPTION:Melbourne leadership summit focused on AI and cybersecurity strategy. Source: https://www.eventbrite.com/e/national-ai-cybersecurity-leadership-summit-2026-tickets-1976332502717
+DESCRIPTION:Melbourne leadership summit focused on AI and cybersecurity str
+ ategy. Source: https://www.eventbrite.com/e/national-ai-cybersecurity-lead
+ ership-summit-2026-tickets-1976332502717
 LOCATION:Melbourne - Pullman Albert Park\, Melbourne\, VIC
-URL:https://www.eventbrite.com/e/national-ai-cybersecurity-leadership-summit-2026-tickets-1976332502717
+URL:https://www.eventbrite.com/e/national-ai-cybersecurity-leadership-summi
+ t-2026-tickets-1976332502717
 END:VEVENT
 END:VCALENDAR

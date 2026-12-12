@@ -127,8 +127,10 @@ async function loadData() {
     fetch("./data/events.json"),
     fetch("./data/meta.json"),
   ]);
+  if (!eventsRes.ok || !metaRes.ok) throw new Error("Event data unavailable");
   const [events, meta] = await Promise.all([eventsRes.json(), metaRes.json()]);
-  events.sort((a, b) => new Date(a.start) - new Date(b.start));
+  for (const event of events) event.startMs = Date.parse(event.start);
+  events.sort((a, b) => a.startMs - b.startMs);
   return { events, meta, byId: new Map(events.map(event => [event.id, event])) };
 }
 
@@ -220,17 +222,17 @@ function eventCard(event) {
 }
 
 function sortEvents(events, sortBy) {
-  const sorted = [...events];
+  // Input is a filtered copy in chronological order. Stable sort preserves that order within a group.
   switch (sortBy) {
     case "city":
-      return sorted.sort((a, b) => a.city.localeCompare(b.city) || new Date(a.start) - new Date(b.start));
+      return events.sort((a, b) => a.city.localeCompare(b.city));
     case "topic":
-      return sorted.sort((a, b) => (a.topics[0] || "").localeCompare(b.topics[0] || "") || new Date(a.start) - new Date(b.start));
+      return events.sort((a, b) => (a.topics[0] || "").localeCompare(b.topics[0] || ""));
     case "recent":
-      return sorted.sort((a, b) => new Date(b.start) - new Date(a.start));
+      return events.reverse();
     case "upcoming":
     default:
-      return sorted.sort((a, b) => new Date(a.start) - new Date(b.start));
+      return events;
   }
 }
 
@@ -250,8 +252,9 @@ function updateUrlState(state) {
     if (value) params.set(key, value);
     else params.delete(key);
   });
-  const next = `${window.location.pathname}${params.toString() ? `?${params.toString()}` : ""}`;
-  window.history.replaceState({}, "", next);
+  const query = params.toString();
+  const next = `${location.pathname}${query ? `?${query}` : ""}${location.hash}`;
+  if (next !== location.pathname + location.search + location.hash) history.replaceState(history.state, "", next);
 }
 
 function copyCurrentUrl(button) {
@@ -272,19 +275,19 @@ function copyCurrentUrl(button) {
   }
 }
 
+const monthFormats = new Map();
 function withinPreset(event, preset) {
-  const now = new Date();
-  const start = new Date(event.start);
-  if (preset === "week") {
-    const diff = (start - now) / (1000 * 60 * 60 * 24);
-    return diff >= 0 && diff <= 7;
+  if (preset === "week" || preset === "30days") {
+    const diff = event.startMs - Date.now();
+    return diff >= 0 && diff <= (preset === "week" ? 7 : 30) * 86400000;
   }
   if (preset === "month") {
-    return start.getFullYear() === now.getFullYear() && start.getMonth() === now.getMonth();
-  }
-  if (preset === "30days") {
-    const diff = (start - now) / (1000 * 60 * 60 * 24);
-    return diff >= 0 && diff <= 30;
+    if (!monthFormats.has(event.timezone)) {
+      monthFormats.set(event.timezone, new Intl.DateTimeFormat("sv-SE", {
+        timeZone: event.timezone, year: "numeric", month: "2-digit",
+      }));
+    }
+    return event.start.slice(0, 7) === monthFormats.get(event.timezone).format();
   }
   return true;
 }
@@ -370,16 +373,130 @@ function renderGroups(selector, groups) {
   }
 }
 
-function renderCalendar({ events }) {
-  const groups = new Map();
-  events.forEach((event) => {
-    const key = event.start.slice(0, 7);
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(event);
+// Subset the published calendar so every export uses the same stable event IDs and timestamps.
+let calendarSource;
+async function exportCalendar(events, label) {
+  try {
+    if (!calendarSource) {
+      const response = await fetch("./data/all-events.ics");
+      if (!response.ok) throw new Error();
+      calendarSource = await response.text();
+    }
+    const ids = new Set(events.map(event => `${event.id}@ai-events-australia`));
+    const [header, ...blocks] = calendarSource.split(/^BEGIN:VEVENT/m);
+    const matches = blocks.filter(block => ids.has(block.replace(/\r?\n /g, "").match(/^UID:(.+)$/m)?.[1]));
+    if (!matches.length || matches.length !== ids.size) throw new Error();
+    const body = matches.map(block => "BEGIN:VEVENT" + block.split(/^END:VEVENT/m)[0] + "END:VEVENT\r\n").join("");
+    const link = document.createElement("a");
+    link.download = `ai-events-${label}.ics`;
+    link.href = URL.createObjectURL(new Blob([header, body, "END:VCALENDAR\r\n"], { type: "text/calendar;charset=utf-8" }));
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  } catch {
+    calendarSource = null;
+    showToast("Calendar export unavailable. Please try again.");
+  }
+}
+
+function renderCalendar({ events, meta }) {
+  const get = id => document.getElementById(id);
+  const month = get("calendar-month");
+  const city = get("calendar-city");
+  const saved = get("calendar-saved");
+  const grid = get("calendar-days");
+  const heading = get("agenda-day");
+  const initial = getUrlState(["day", "city", "saved"]);
+  let selected = initial.day;
+  let savedOnly = initial.saved === "1";
+  const byDay = new Map();
+  const monthName = new Intl.DateTimeFormat("en-AU", { month: "long", year: "numeric", timeZone: "UTC" });
+  const dayName = new Intl.DateTimeFormat("en-AU", { dateStyle: "full", timeZone: "UTC" });
+  for (const name of Object.keys(meta.city_counts).sort()) city.add(new Option(name, name));
+  if (Object.hasOwn(meta.city_counts, initial.city)) city.value = initial.city;
+  const favorites = () => {
+    const ids = loadFavorites();
+    return events.filter(event => ids.has(event.id));
+  };
+
+  function showDay(date) {
+    selected = date;
+    const matches = byDay.get(date) || [];
+    for (const button of grid.querySelectorAll("button")) {
+      button.setAttribute("aria-pressed", String(button.dataset.day === date));
+    }
+    heading.textContent = date ? `${dayName.format(new Date(date))} · ${matches.length}` : "No matching events";
+    get("calendar-groups").innerHTML = date ? matches.map(eventCard).join("") :
+      '<p class="muted">Turn off Saved or choose another city to see events.</p>';
+    get("export-day").disabled = !date;
+    updateUrlState({ day: date, city: city.value, saved: savedOnly ? "1" : "" });
+    syncFavoriteButtons();
+  }
+
+  function showMonth(date) {
+    const key = month.value;
+    grid.replaceChildren();
+    get("earlier").disabled = month.selectedIndex <= 0;
+    get("later").disabled = month.selectedIndex >= month.length - 1;
+    if (!key) return showDay("");
+    const first = new Date(`${key}-01T00:00:00Z`);
+    const offset = (first.getUTCDay() + 6) % 7;
+    first.setUTCMonth(first.getUTCMonth() + 1, 0);
+    for (let n = 1; n <= first.getUTCDate(); n++) {
+      const day = `${key}-${String(n).padStart(2, "0")}`;
+      const total = byDay.get(day)?.length;
+      const cell = document.createElement(total ? "button" : "span");
+      if (n === 1) cell.style.gridColumnStart = offset + 1;
+      cell.textContent = n;
+      if (total) {
+        cell.dataset.day = day;
+        cell.setAttribute("aria-label", `${dayName.format(new Date(day))}, ${total} ${total === 1 ? "event" : "events"}`);
+        cell.append(document.createElement("small"));
+        cell.lastChild.textContent = total;
+        cell.addEventListener("click", () => showDay(day));
+      }
+      grid.append(cell);
+    }
+    showDay(date || grid.querySelector("button").dataset.day);
+  }
+
+  function draw() {
+    const list = favorites();
+    const matches = (savedOnly ? list : events).filter(event => !city.value || city.value === event.city);
+    byDay.clear();
+    for (const event of matches) {
+      const key = event.start.slice(0, 10);
+      if (!byDay.has(key)) byDay.set(key, []);
+      byDay.get(key).push(event);
+    }
+    const months = new Set([...byDay.keys()].map(date => date.slice(0, 7)));
+    month.replaceChildren(...[...months].sort().map(key => new Option(monthName.format(new Date(`${key}-01`)), key)));
+    const nearest = matches.find(event => event.startMs >= Date.now()) || matches.at(-1);
+    if (!byDay.has(selected)) selected = nearest?.start.slice(0, 10) || "";
+    month.value = selected.slice(0, 7);
+    month.disabled = !months.size;
+    saved.setAttribute("aria-pressed", String(savedOnly));
+    get("export-saved").disabled = !list.length;
+    get("export-saved").textContent = `Export saved (${list.length})`;
+    showMonth(selected);
+  }
+
+  month.addEventListener("change", () => showMonth());
+  get("earlier").onclick = () => { month.selectedIndex--; showMonth(); };
+  get("later").onclick = () => { month.selectedIndex++; showMonth(); };
+  city.addEventListener("change", draw);
+  saved.onclick = () => { savedOnly = !savedOnly; draw(); };
+  get("export-day").onclick = () => exportCalendar(byDay.get(selected), selected);
+  get("export-saved").onclick = () => exportCalendar(favorites(), "saved");
+  document.addEventListener("favoriteschange", () => {
+    if (savedOnly) draw();
+    else {
+      const count = favorites().length;
+      get("export-saved").disabled = !count;
+      get("export-saved").textContent = `Export saved (${count})`;
+    }
   });
-  const format = new Intl.DateTimeFormat("en-AU", { month: "long", year: "numeric" });
-  renderGroups("#calendar-groups", Array.from(groups, ([month, items]) =>
-    [format.format(new Date(`${month}-01T00:00:00`)), items]));
+  get("calendar-picker").hidden = false;
+  draw();
 }
 
 function renderCities({ events, meta }) {
@@ -578,6 +695,7 @@ function renderTable({ events, meta }) {
   function draw(reset = true) {
     if (reset) page = 1;
     const q = search.value.trim().toLowerCase();
+    const words = q.split(/\s+/);
     const city = cityFilter.value;
     const topic = topicFilter.value;
     const format = formatFilter.value;
@@ -586,7 +704,7 @@ function renderTable({ events, meta }) {
     const activePreset = presetButtons.find((button) => button.classList.contains("is-active"))?.dataset.preset || "";
     const favorites = activePreset === 'favorites' ? loadFavorites() : null;
     const filtered = sortEvents(events.filter((event) => {
-      return (!q || searchIndex.get(event.id).includes(q))
+      return words.every(word => searchIndex.get(event.id).includes(word))
         && (!city || event.city === city)
         && (!topic || event.topics.includes(topic))
         && (!format || event.format === format)
@@ -823,6 +941,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.querySelector(`#table-${name}, #map-${name}`)?.setAttribute("aria-label", label);
   }
   try {
+    if (!document.body.dataset.page) return;
     const data = await loadData();
     cachedData = data;
     const page = document.body.dataset.page;
