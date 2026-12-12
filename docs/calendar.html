@@ -22,11 +22,17 @@
           </div>
           <div class="calendar-week" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
           <div class="calendar-week" id="calendar-days"></div>
-          <p class="small muted">Counts show events starting that day in local venue time. Arrows skip empty months.</p>
+          <p class="small muted">Dates use local venue time. Use ← and → on a date to skip to the next event day, even across months.</p>
+          <div class="calendar-controls">
+            <button class="button" id="previous-day">← Previous day</button>
+            <button class="button" id="next-day">Next day →</button>
+          </div>
           <div class="actions">
             <button class="button" id="export-day">Download day</button>
+            <button class="button" id="export-month">Download month</button>
             <button class="button" id="export-saved">Export saved</button>
           </div>
+          <p><a id="month-table" href="./table.html">View month in table →</a></p>
         </section>
         <section aria-labelledby="agenda-day">
           <h2 id="agenda-day" aria-live="polite">Daily agenda</h2>

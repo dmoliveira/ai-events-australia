@@ -409,6 +409,8 @@ function renderCalendar({ events, meta }) {
   let selected = initial.day;
   let savedOnly = initial.saved === "1";
   const byDay = new Map();
+  let days = [];
+  let monthEvents = [];
   const monthName = new Intl.DateTimeFormat("en-AU", { month: "long", year: "numeric", timeZone: "UTC" });
   const dayName = new Intl.DateTimeFormat("en-AU", { dateStyle: "full", timeZone: "UTC" });
   for (const name of Object.keys(meta.city_counts).sort()) city.add(new Option(name, name));
@@ -428,6 +430,9 @@ function renderCalendar({ events, meta }) {
     get("calendar-groups").innerHTML = date ? matches.map(eventCard).join("") :
       '<p class="muted">Turn off Saved or choose another city to see events.</p>';
     get("export-day").disabled = !date;
+    const index = days.indexOf(date);
+    get("previous-day").disabled = index <= 0;
+    get("next-day").disabled = index < 0 || index === days.length - 1;
     updateUrlState({ day: date, city: city.value, saved: savedOnly ? "1" : "" });
     syncFavoriteButtons();
   }
@@ -437,6 +442,14 @@ function renderCalendar({ events, meta }) {
     grid.replaceChildren();
     get("earlier").disabled = month.selectedIndex <= 0;
     get("later").disabled = month.selectedIndex >= month.length - 1;
+    monthEvents = days.filter(day => day.startsWith(key)).flatMap(day => byDay.get(day));
+    get("export-month").disabled = !monthEvents.length;
+    get("export-month").textContent = `Download month (${monthEvents.length})`;
+    const query = new URLSearchParams({ period: key, sort: "upcoming" });
+    if (city.value) query.set("city", city.value);
+    if (savedOnly) query.set("preset", "favorites");
+    get("month-table").hidden = !key || (savedOnly && !!pageFavorites);
+    get("month-table").href = `./table.html?${query}`;
     if (!key) return showDay("");
     const first = new Date(`${key}-01T00:00:00Z`);
     const offset = (first.getUTCDay() + 6) % 7;
@@ -468,10 +481,15 @@ function renderCalendar({ events, meta }) {
       if (!byDay.has(key)) byDay.set(key, []);
       byDay.get(key).push(event);
     }
-    const months = new Set([...byDay.keys()].map(date => date.slice(0, 7)));
+    days = [...byDay.keys()].sort();
+    const months = new Set(days.map(date => date.slice(0, 7)));
     month.replaceChildren(...[...months].sort().map(key => new Option(monthName.format(new Date(`${key}-01`)), key)));
     const nearest = matches.find(event => event.startMs >= Date.now()) || matches.at(-1);
-    if (!byDay.has(selected)) selected = nearest?.start.slice(0, 10) || "";
+    if (!byDay.has(selected)) {
+      selected = selected && /^\d{4}-\d{2}-\d{2}$/.test(selected)
+        ? days.find(day => day >= selected) || days.at(-1) || ""
+        : nearest?.start.slice(0, 10) || "";
+    }
     month.value = selected.slice(0, 7);
     month.disabled = !months.size;
     saved.setAttribute("aria-pressed", String(savedOnly));
@@ -480,12 +498,31 @@ function renderCalendar({ events, meta }) {
     showMonth(selected);
   }
 
+  function stepDay(direction, origin = selected) {
+    const date = days[days.indexOf(origin) + direction];
+    if (!date) return;
+    if (month.value === date.slice(0, 7)) showDay(date);
+    else {
+      month.value = date.slice(0, 7);
+      showMonth(date);
+    }
+    grid.querySelector('[aria-pressed="true"]').focus();
+  }
+  grid.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || !event.target.dataset.day) return;
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    stepDay(event.key === "ArrowLeft" ? -1 : 1, event.target.dataset.day);
+  });
+  get("previous-day").onclick = () => stepDay(-1);
+  get("next-day").onclick = () => stepDay(1);
   month.addEventListener("change", () => showMonth());
   get("earlier").onclick = () => { month.selectedIndex--; showMonth(); };
   get("later").onclick = () => { month.selectedIndex++; showMonth(); };
   city.addEventListener("change", draw);
   saved.onclick = () => { savedOnly = !savedOnly; draw(); };
   get("export-day").onclick = () => exportCalendar(byDay.get(selected), selected);
+  get("export-month").onclick = () => exportCalendar(monthEvents, month.value);
   get("export-saved").onclick = () => exportCalendar(favorites(), "saved");
   document.addEventListener("favoriteschange", () => {
     if (savedOnly) draw();
@@ -696,16 +733,31 @@ function renderTable({ events, meta }) {
     return `${info.emoji} ${info.label}`;
   })}`;
   formatFilter.innerHTML = `<option value="">All formats</option>${buildFilterOptions([...new Set(events.map((event) => event.format))])}`;
-  const initial = getUrlState(["q", "city", "topic", "format", "sort", "preset", "density", "page"]);
+  const initial = getUrlState(["q", "city", "topic", "format", "sort", "preset", "density", "page", "period"]);
+  const period = document.createElement("select");
+  period.id = "table-month";
+  period.setAttribute("aria-label", "Event month");
+  period.add(new Option("All months", ""));
+  const monthNames = new Intl.DateTimeFormat("en-AU", { month: "long", year: "numeric", timeZone: "UTC" });
+  const months = [...new Set(events.map(event => event.start.slice(0, 7)))].sort().reverse();
+  for (const key of months) period.add(new Option(monthNames.format(new Date(`${key}-01`)), key));
+  if (months.includes(initial.period)) period.value = initial.period;
+  cityFilter.after(period);
+  const archived = events.length && events.at(-1).startMs < Date.now();
+  sortSelect.querySelector('[value="upcoming"]').textContent = "Sort: earliest first";
+  const defaultSort = archived ? "recent" : "upcoming";
   const favoritesPresetFromUrl = new URLSearchParams(window.location.search).get('favorites') === '1';
   if (favoritesPresetFromUrl && !initial.preset) initial.preset = 'favorites';
   if (initial.q) search.value = initial.q;
   if (initial.city) cityFilter.value = initial.city;
   if (initial.topic) topicFilter.value = initial.topic;
   if (initial.format) formatFilter.value = initial.format;
-  if (initial.sort) sortSelect.value = initial.sort;
+  sortSelect.value = initial.sort || defaultSort;
   if (initial.density) densitySelect.value = initial.density;
   if (!initial.topic && isTopicPreset(initial.preset)) topicFilter.value = presetTopicValue(initial.preset);
+  for (const select of [cityFilter, topicFilter, formatFilter, sortSelect, densitySelect]) {
+    if (select.selectedIndex === -1) select.selectedIndex = 0;
+  }
 
   const pageSize = 15;
   const download = document.createElement("button");
@@ -723,6 +775,8 @@ function renderTable({ events, meta }) {
   const searchIndex = new Map(events.map(event => [event.id,
     [event.title, event.summary, event.city, event.organizer, cleanVenue(event), ...event.topics].join(" ").toLowerCase()]));
   count.setAttribute("role", "status");
+  const rows = new Map();
+  const datePresets = ["week", "month", "30days"];
 
   function draw(reset = true) {
     if (reset) page = 1;
@@ -738,6 +792,7 @@ function renderTable({ events, meta }) {
     const filtered = sortEvents(events.filter((event) => {
       return words.every(word => searchIndex.get(event.id).includes(word))
         && (!city || event.city === city)
+        && (!period.value || event.start.startsWith(period.value))
         && (!topic || event.topics.includes(topic))
         && (!format || event.format === format)
         && withinPreset(event, activePreset)
@@ -750,15 +805,33 @@ function renderTable({ events, meta }) {
     download.textContent = `Export .ics (${filtered.length})`;
     download.onclick = () => exportCalendar(filtered, "filtered");
     count.textContent = filtered.length ? `${start + 1}–${Math.min(start + pageSize, filtered.length)} of ${filtered.length} events` : "No matching events";
-    summary.textContent = filtered.length ? "" : "Try a different search or reset the filters.";
-    body.innerHTML = filtered.slice(start, start + pageSize).map(rowForEvent).join("");
+    summary.textContent = archived && datePresets.includes(activePreset)
+      ? `No upcoming dates listed. Choose a month to explore the archive.`
+      : !filtered.length ? "Try a different search or reset the filters."
+      : archived ? "Past events · Dates use local venue time." : "";
+    const current = filtered.slice(start, start + pageSize).map(event => {
+      if (!rows.has(event.id)) {
+        const fragment = document.createElement("tbody");
+        fragment.innerHTML = rowForEvent(event);
+        rows.set(event.id, fragment.firstElementChild);
+      }
+      return rows.get(event.id);
+    });
+    const focusedRow = document.activeElement.closest("tr");
+    const rowIndex = focusedRow?.sectionRowIndex;
+    if (current.length !== body.rows.length || current.some((row, i) => body.rows[i] !== row)) {
+      body.replaceChildren(...current);
+      if (focusedRow && !focusedRow.isConnected) {
+        (body.rows[Math.min(rowIndex, current.length - 1)]?.querySelector(".favorite-button") || resetButton).focus();
+      }
+    }
     pager.hidden = pages === 1;
     previous.disabled = page === 1;
     next.disabled = page === pages;
     pager.querySelector('span').textContent = `Page ${page} of ${pages}`;
     syncFavoriteButtons();
     table.classList.toggle('is-compact', density === 'compact');
-    updateUrlState({ q, city, topic, format, sort, density, page: page > 1 ? page : '', preset: activePreset, favorites: favorites ? '1' : '' });
+    updateUrlState({ q, city, topic, format, period: period.value, sort, density, page: page > 1 ? page : '', preset: activePreset, favorites: favorites ? '1' : '' });
   }
 
   [previous, next].forEach(button => button.addEventListener('click', () => {
@@ -768,9 +841,12 @@ function renderTable({ events, meta }) {
     table.focus({ preventScroll: true });
     table.scrollIntoView({ block: 'start' });
   }));
-  [search, cityFilter, topicFilter, formatFilter, sortSelect, densitySelect].forEach((element) => {
+  [search, cityFilter, topicFilter, formatFilter, period, sortSelect, densitySelect].forEach((element) => {
     element.addEventListener(element === search ? "input" : "change", () => {
       if (element === topicFilter && presetButtons.some(b => isTopicPreset(b.dataset.preset) && b.classList.contains('is-active'))) {
+        setActivePreset(presetButtons, "");
+      }
+      if (element === period && presetButtons.some(b => datePresets.includes(b.dataset.preset) && b.classList.contains("is-active"))) {
         setActivePreset(presetButtons, "");
       }
       draw(element !== densitySelect);
@@ -781,7 +857,8 @@ function renderTable({ events, meta }) {
     cityFilter.value = "";
     topicFilter.value = "";
     formatFilter.value = "";
-    sortSelect.value = "upcoming";
+    period.value = "";
+    sortSelect.value = defaultSort;
     densitySelect.value = 'comfortable';
     setActivePreset(presetButtons, "");
     draw();
@@ -790,6 +867,7 @@ function renderTable({ events, meta }) {
   presetButtons.forEach((button) => {
     button.addEventListener("click", () => {
       const preset = button.dataset.preset;
+      if (datePresets.includes(preset)) period.value = "";
       const isActive = button.classList.contains("is-active");
       if (preset === 'favorites') {
         setActivePreset(presetButtons, isActive ? '' : preset);
