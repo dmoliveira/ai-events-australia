@@ -92,7 +92,22 @@ function showToast(message) {
 function showPageError(message) {
   const target = document.querySelector('#next-events, #calendar-groups, #city-lists, #topic-lists, #events-table-body, #map-preview');
   if (target) {
-    target.innerHTML = `<div class="notice"><p class="muted">${message}</p></div>`;
+    const box = document.createElement("div");
+    box.className = "notice";
+    box.setAttribute("role", "alert");
+    box.textContent = message + " ";
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "button";
+    retry.textContent = "Retry";
+    retry.onclick = () => location.reload();
+    box.append(retry);
+    target.replaceChildren();
+    if (target.tagName === "TBODY") {
+      const cell = target.insertRow().insertCell();
+      cell.colSpan = 6;
+      cell.append(box);
+    } else target.append(box);
   }
   showToast(message);
 }
@@ -123,15 +138,26 @@ function initTheme() {
 }
 
 async function loadData() {
-  const [eventsRes, metaRes] = await Promise.all([
-    fetch("./data/events.json"),
-    fetch("./data/meta.json"),
-  ]);
-  if (!eventsRes.ok || !metaRes.ok) throw new Error("Event data unavailable");
-  const [events, meta] = await Promise.all([eventsRes.json(), metaRes.json()]);
+  const response = await fetch("./data/events.json");
+  if (!response.ok) throw new Error("Event data unavailable");
+  const events = await response.json();
   for (const event of events) event.startMs = Date.parse(event.start);
   events.sort((a, b) => a.startMs - b.startMs);
-  return { events, meta, byId: new Map(events.map(event => [event.id, event])) };
+  // Keep counts and group contents in the same snapshot, even during a site update.
+  const cities = new Map(), topics = new Map(), byId = new Map();
+  function add(groups, key, event) {
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(event);
+  }
+  for (const event of events) {
+    byId.set(event.id, event);
+    add(cities, event.city, event);
+    for (const topic of event.topics) add(topics, topic, event);
+  }
+  const counts = groups => Object.fromEntries(Array.from(groups, ([key, list]) => [key, list.length]));
+  const meta = { event_count: events.length, city_count: cities.size, topic_count: topics.size,
+    city_counts: counts(cities), topic_counts: counts(topics) };
+  return { events, meta, byId, cities, topics };
 }
 
 const dateFormats = new Map();
@@ -536,18 +562,15 @@ function renderCalendar({ events, meta }) {
   draw();
 }
 
-function renderCities({ events, meta }) {
-  renderGroups("#city-lists", Object.keys(meta.city_counts)
-    .sort((a, b) => meta.city_counts[b] - meta.city_counts[a])
-    .map(city => [city, events.filter(event => event.city === city)]));
+function renderCities({ cities }) {
+  renderGroups("#city-lists", [...cities].sort((a, b) => b[1].length - a[1].length));
 }
 
-function renderTopics({ events, meta }) {
-  renderGroups("#topic-lists", Object.keys(meta.topic_counts)
-    .sort((a, b) => meta.topic_counts[b] - meta.topic_counts[a])
-    .map((topic) => {
+function renderTopics({ topics }) {
+  renderGroups("#topic-lists", [...topics]
+    .sort((a, b) => b[1].length - a[1].length)
+    .map(([topic, topicEvents]) => {
       const info = TOPIC_META[topic] || { label: topic, emoji: "🔹" };
-      const topicEvents = events.filter((event) => event.topics.includes(topic));
       return [`${info.emoji} ${info.label}`, topicEvents];
     }));
 }
@@ -817,11 +840,14 @@ function renderTable({ events, meta }) {
       }
       return rows.get(event.id);
     });
-    const focusedRow = document.activeElement.closest("tr");
+    const active = document.activeElement;
+    const focusedRow = active.closest("tr");
     const rowIndex = focusedRow?.sectionRowIndex;
     if (current.length !== body.rows.length || current.some((row, i) => body.rows[i] !== row)) {
       body.replaceChildren(...current);
-      if (focusedRow && !focusedRow.isConnected) {
+      if (focusedRow && active.isConnected) {
+        active.focus({ preventScroll: true });
+      } else if (focusedRow) {
         (body.rows[Math.min(rowIndex, current.length - 1)]?.querySelector(".favorite-button") || resetButton).focus();
       }
     }
@@ -1066,7 +1092,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     initEventModal();
     if (page !== "table") syncFavoriteButtons();
   } catch (error) {
-    showPageError('Some event data could not be loaded. Please refresh and try again.');
+    showPageError('Could not load the event directory.');
   } finally {
     clearLoadingState();
   }
