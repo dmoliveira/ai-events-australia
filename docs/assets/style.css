@@ -234,7 +234,9 @@ h3 { font-size: 1.1rem; }
 .hero-home-compact .hero-copy {
   max-width: none;
   color: #f7fbff;
-  background: radial-gradient(ellipse at top right, #194f76, transparent 65%), #0c213b;
+  background: linear-gradient(90deg, #071c2de8, #071c2d9c 62%, #071c2d12),
+    linear-gradient(transparent 35%, #081c30 92%),
+    url("ai-events-australia.webp") center / cover, #0c213b;
   padding: clamp(20px, 3vw, 40px);
 }
 .hero-home-compact h1 { font-size: clamp(2rem, 4.3vw, 3.8rem); line-height: 1.02; }
@@ -635,4 +637,30 @@ th {
     padding: 7px 10px;
     font-size: .84rem;
   }
+}
+
+.hero-home-compact .hero-copy { border-radius: 1.45rem; }
+.hero-home-compact .hero-copy p { color: #eef5ff; max-width: 39ch; line-height: 1.5; }
+.hero-home-compact .eyebrow { color: #ffcb94; letter-spacing: .15em; }
+.hero-home-compact .stats { padding-top: 1rem; border-top: 1px solid #ffffff47; }
+.hero-home-compact .metric strong { color: #ffdaaf; font-variant-numeric: tabular-nums; }
+.hero-home-compact .event-search .button { background: #ffcc92; min-height: 46px; font-weight: 750; }
+.hero-home-compact .event-search .button:hover { background: #ffe1ba; }
+.hero-home-compact .event-search input { min-height: 46px; font-size: 1rem; }
+.hero-grid-home .city-row { min-height: 42px; padding-inline: .5rem; border-radius: .5rem; }
+.city-row:is(:hover,:focus-visible) { background: var(--chip-strong); text-decoration: underline; text-underline-offset: .2rem; }
+.city-bar { height: .65rem; }
+.hero-grid-home #city-grid { display: grid; gap: 2px; }
+.event-card { border-radius: 1.15rem; box-shadow: 0 5px 24px #1128420d; }
+.event-card:is(:hover,:focus-within) { border-color: var(--accent); }
+.event-card h3 { line-height: 1.27; text-wrap: pretty; }
+.event-card .actions > * { min-height: 40px; display: inline-flex; align-items: center; }
+.event-card .actions > [hidden] { display: none; }
+@media (max-width: 640px) {
+  .hero-home-compact .hero-copy { padding: 1.1rem; }
+  .hero-home-compact .stats { gap: .45rem; }
+  .hero-home-compact .metric { min-width: 0; }
+  .hero-home-compact .muted { font-size: .78rem; }
+  .hero-home-compact .event-search { margin-block: 1rem; }
+  .hero-grid-home .city-row { min-height: 44px; grid-template-columns: 5.4rem 1fr 1.6rem; }
 }
