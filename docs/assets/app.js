@@ -237,8 +237,10 @@ function modalButton(event, label = "Details") {
 }
 
 function eventCard(event) {
+  const month = new Intl.DateTimeFormat("en-AU", { month: "short", timeZone: event.timezone }).format(new Date(event.start));
   return `
     <article class="card event-card">
+      <span class="calendar-leaf" aria-hidden="true">${month}<b>${event.start.slice(8, 10)}</b></span>
       <div class="eyebrow">${event.emoji} ${event.city}, ${event.state}</div>
       <h3>${event.title}</h3>
       <p class="muted">${event.summary}</p>
@@ -367,6 +369,7 @@ function renderHome({ events, meta }) {
   document.querySelector("#events-heading").textContent = archived ? "Recent events" : "Upcoming events";
   const highlights = archived ? events.filter(e => new Date(e.start) < now).slice(-3).reverse() : upcomingEvents.slice(0, 3);
   document.querySelector("#next-events").innerHTML = highlights.map(eventCard).join("");
+  if (archived) showArchiveMonths(events.filter(e => new Date(e.start) < now), highlights);
   const maxCount = Math.max(...Object.values(meta.city_counts));
   document.querySelector("#city-grid").innerHTML = Object.entries(meta.city_counts)
     .sort((a, b) => b[1] - a[1])
@@ -381,6 +384,41 @@ function renderHome({ events, meta }) {
     })
     .join("");
   renderSavedEvents(events);
+}
+
+function showArchiveMonths(events, highlights) {
+  if (!events.length) return;
+  const periods = new Map();
+  for (const event of events) {
+    const key = event.start.slice(0, 7);
+    if (!periods.has(key)) periods.set(key, []);
+    periods.get(key).push(event);
+  }
+  const chart = document.createElement("div");
+  chart.className = "month-index";
+  chart.setAttribute("role", "group");
+  chart.setAttribute("aria-label", "Events by month. Select a month again to return to recent events.");
+  const peak = Math.max(...Array.from(periods.values(), month => month.length));
+  const cards = document.querySelector("#next-events");
+  const heading = document.querySelector("#events-heading");
+  heading.setAttribute("aria-live", "polite");
+  for (const [month, records] of periods) {
+    const label = new Date(`${month}-01T00:00Z`).toLocaleDateString("en-AU", { month: "short", year: "numeric", timeZone: "UTC" });
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-pressed", "false");
+    button.style.setProperty("--volume", `${100 * records.length / peak}%`);
+    button.innerHTML = `<strong>${records.length}</strong>${label}`;
+    button.onclick = () => {
+      const reset = button.getAttribute("aria-pressed") === "true";
+      for (const item of chart.children) item.setAttribute("aria-pressed", String(!reset && item === button));
+      heading.textContent = reset ? "Recent events" : `${label} · ${records.length} ${records.length === 1 ? "event" : "events"}`;
+      cards.innerHTML = (reset ? highlights : records).map(eventCard).join("");
+      syncFavoriteButtons(cards);
+    };
+    chart.append(button);
+  }
+  cards.before(chart);
 }
 
 function renderSavedEvents(events) {

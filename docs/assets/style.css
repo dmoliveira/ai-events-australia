@@ -664,3 +664,20 @@ th {
   .hero-home-compact .event-search { margin-block: 1rem; }
   .hero-grid-home .city-row { min-height: 44px; grid-template-columns: 5.4rem 1fr 1.6rem; }
 }
+.month-index { display: flex; gap: .6rem; overflow: auto; padding: .2rem; margin: 1rem 0 1.6rem; }
+.month-index button {
+  flex: 1 0 6.3rem; display: grid; text-align: start; gap: .35rem; cursor: pointer;
+  padding: .8rem; background: var(--panel-solid); color: var(--muted); border: 1px solid var(--line); border-radius: .9rem; font-size: .82rem;
+}
+.month-index strong { font-size: 1.35rem; color: var(--text); }
+.month-index button::after { content: ""; height: .38rem; border-radius: 1rem; background: linear-gradient(90deg,var(--accent) max(4px,var(--volume)),var(--line) 0); }
+.month-index button:is(:hover,[aria-pressed=true]) { border-color: var(--accent); background: var(--chip-strong); color: var(--text); }
+.calendar-leaf { display: none; }
+#next-events .event-card { display: block; }
+#next-events .calendar-leaf {
+  display: grid; float: right; text-align: center; margin: 0 0 .65rem .85rem; padding: .35rem .65rem;
+  background: #ffddae; color: #462713; border-radius: .58rem; text-transform: uppercase; font-size: .75rem; font-weight: 750;
+}
+.calendar-leaf b { font-size: 1.4rem; line-height: 1.15; }
+#next-events h3 { font-size: 1.25rem; line-height: 1.22; text-wrap: balance; }
+#next-events .actions { gap: .5rem; margin-top: 1rem; }
